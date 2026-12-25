@@ -1,0 +1,7 @@
+node_modules/
+.env
+backups/
+uploads/images/*
+uploads/audio/*
+!uploads/images/.gitkeep
+!uploads/audio/.gitkeep

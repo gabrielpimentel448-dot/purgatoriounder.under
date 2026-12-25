@@ -1,0 +1,37 @@
+======================================================================
+COMANDOS COMPLETOS PARA TERMUX (ANDROID) — PURGATÓRIO UNDER
+Repositório: https://github.com/gabrielpimentel448-dot/purgatoriounder.under
+Domínio VPS: https://www.purgatoriounder.under
+======================================================================
+
+1) PERMITIR ACESSO AOS ARQUIVOS DO CELULAR E INSTALAR FERRAMENTAS:
+termux-setup-storage
+pkg update -y && pkg install -y git openssh unzip curl
+
+2) DESCOMPACTAR O PACOTE BAIXADO NA PASTA DOWNLOADS:
+mkdir -p ~/purgatoriounder.under
+unzip -o ~/storage/downloads/purgatorio-under-vps-completo.zip -d ~/purgatoriounder.under
+cd ~/purgatoriounder.under
+
+3) SUBIR TUDO PARA O GITHUB (https://github.com/gabrielpimentel448-dot/purgatoriounder.under):
+chmod +x termux-deploy.sh scripts/vps-install.sh scripts/backup.sh
+./termux-deploy.sh
+
+--- OU MANUALMENTE LINHA POR LINHA ---
+git init
+git branch -M main
+git remote remove origin 2>/dev/null || true
+git remote add origin https://github.com/gabrielpimentel448-dot/purgatoriounder.under.git
+git config user.name "Purgatorio Under"
+git config user.email "purgatoriounder@gmail.com"
+git add .
+git commit -m "Site completo PURGATÓRIO UNDER + VPS + Drive Stream + ADM OTP"
+git push -u origin main
+
+4) INSTALAR NA SUA VPS LINUX VIA SSH PELO TERMUX:
+ssh root@SEU_IP_DA_VPS
+git clone https://github.com/gabrielpimentel448-dot/purgatoriounder.under.git /opt/purgatoriounder
+cd /opt/purgatoriounder
+cp .env.example .env
+nano .env   # Preencha SMTP_PASS (Senha de App do Gmail) e GOOGLE_DRIVE_AUDIO_FOLDER_ID
+chmod +x scripts/vps-install.sh && ./scripts/vps-install.sh
