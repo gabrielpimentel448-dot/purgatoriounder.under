@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PURGATÓRIO UNDER — Música Eletrônica Independente</title>
+  <meta name="description" content="Portal oficial da PURGATÓRIO UNDER — Coletivo mineiro de Hard Techno, Industrial Techno e Hardgroove." />
+  <meta name="theme-color" content="#050606" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050606',
+            carbon: '#090b0a',
+            panel: '#0f1211',
+            surface: '#141917',
+            neon: '#00FF41',
+            neonDim: '#00c933',
+            silver: '#d8dddd',
+            graphite: '#8b9491'
+          },
+          fontFamily: {
+            album: ['Barlow Condensed', 'Oswald', 'sans-serif'],
+            display: ['Oswald', 'Barlow Condensed', 'sans-serif'],
+            gothic: ['Cinzel', 'Oswald', 'serif'],
+            tech: ['Rajdhani', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #050606;
+      --bg-panel: #0f1211;
+      --neon: #00FF41;
+      --neon-soft: rgba(0, 255, 65, 0.16);
+      --border-dim: rgba(255, 255, 255, 0.085);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #edf1ef;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060807; }
+    ::-webkit-scrollbar-thumb { background: #1d2621; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00FF41; }
+
+    /* Metallic Chiseled Underground Typography (Matches Reference Screenshots) */
+    .metallic-hero {
+      font-family: 'Cinzel', 'Oswald', serif;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e8e7 38%, #8f9896 74%, #cfd6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.96));
+    }
+
+    .metallic-title {
+      font-family: 'Oswald', 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      background: linear-gradient(180deg, #ffffff 0%, #dcdfde 48%, #909997 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    /* Album Cover & Track Card Underground Typography */
+    .album-title-font {
+      font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f3f6f4;
+    }
+
+    .album-artist-font {
+      font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9aa3a0;
+    }
+
+    .design-font-input {
+      font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f5f8f6;
+    }
+
+    /* Toxic Green Rising Smoke Texture on Sidebar (Exact Match to Screenshots) */
+    .sidebar-smoke {
+      background:
+        radial-gradient(ellipse 130% 35% at 15% 96%, rgba(0, 255, 65, 0.22), transparent 64%),
+        radial-gradient(ellipse 110% 28% at 80% 82%, rgba(0, 190, 48, 0.16), transparent 68%),
+        radial-gradient(ellipse 80% 22% at 30% 68%, rgba(0, 145, 36, 0.09), transparent 70%),
+        linear-gradient(180deg, #040505 0%, #050706 55%, #030905 100%);
+    }
+
+    /* Industrial Warehouse Fog on Hero */
+    .hero-industrial-bg {
+      background:
+        radial-gradient(ellipse 58% 72% at 82% 28%, rgba(0, 255, 65, 0.20), transparent 62%),
+        radial-gradient(ellipse 46% 52% at 62% 76%, rgba(0, 160, 40, 0.10), transparent 68%),
+        radial-gradient(ellipse 40% 50% at 18% 55%, rgba(255, 255, 255, 0.035), transparent 70%),
+        linear-gradient(125deg, #050706 0%, #0b100e 48%, #040605 100%);
+    }
+
+    /* Active Navigation Pill with Neon Green Left Bar */
+    .nav-item {
+      position: relative;
+      transition: all 0.18s ease;
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 255, 65, 0.20) 0%, rgba(0, 255, 65, 0.02) 100%);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      bottom: 5px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: #00FF41;
+      box-shadow: 0 0 12px #00FF41;
+    }
+    .nav-item.active svg { color: #00FF41; }
+
+    /* Neon Green Vertical Bar Before Section Headings */
+    .section-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .section-heading::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      border-radius: 2px;
+      background: #00FF41;
+      box-shadow: 0 0 12px rgba(0, 255, 65, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-neon-outline {
+      border: 1.5px solid #00FF41;
+      color: #ffffff;
+      background: rgba(0, 255, 65, 0.06);
+      box-shadow: 0 0 16px rgba(0, 255, 65, 0.20), inset 0 0 12px rgba(0, 255, 65, 0.05);
+      transition: all 0.2s ease;
+    }
+    .btn-neon-outline:hover {
+      background: rgba(0, 255, 65, 0.18);
+      box-shadow: 0 0 24px rgba(0, 255, 65, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon-solid {
+      background: #00FF41;
+      color: #040705;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(0, 255, 65, 0.36);
+      transition: all 0.2s ease;
+    }
+    .btn-neon-solid:hover {
+      background: #33ff66;
+      box-shadow: 0 0 26px rgba(0, 255, 65, 0.58);
+    }
+
+    /* Industrial Track & Playlist Cards */
+    .ug-card {
+      background: linear-gradient(180deg, #101413 0%, #0a0d0c 100%);
+      border: 1px solid var(--border-dim);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ug-card:hover {
+      border-color: rgba(0, 255, 65, 0.42);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 255, 65, 0.10);
+      transform: translateY(-2px);
+    }
+
+    /* Empty Grid Slot matching the exact card proportions */
+    .ug-empty-slot {
+      background: linear-gradient(180deg, #0d1110 0%, #080a09 100%);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      transition: all 0.22s ease;
+    }
+    .ug-empty-slot:hover {
+      border-color: #00FF41;
+      background: linear-gradient(180deg, rgba(0, 255, 65, 0.06) 0%, #090c0b 100%);
+      box-shadow: 0 0 20px rgba(0, 255, 65, 0.12);
+    }
+
+    /* Range Sliders */
+    input[type="range"].neon-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.15);
+      height: 4px;
+      border-radius: 99px;
+      outline: none;
+    }
+    input[type="range"].neon-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #00FF41;
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.85);
+      cursor: pointer;
+    }
+
+    /* Virtual Keyboard Keys */
+    .vk-key {
+      background: #161b19;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: #eef2f0;
+      border-radius: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: all 0.1s ease;
+    }
+    .vk-key:active, .vk-key:hover {
+      background: rgba(0, 255, 65, 0.22);
+      border-color: #00FF41;
+      color: #00FF41;
+    }
+
+    /* Subtle film grain */
+    .grain-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(255,255,255,0.65) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#edf1ef] selection:bg-neon selection:text-black">
+  <div class="grain-overlay"></div>
+
+  <!-- Global HTML5 Audio Engine -->
+  <audio id="globalAudio" crossorigin="anonymous" preload="metadata"></audio>
+
+  <div class="relative z-10 flex min-h-screen pb-24">
+
+    <!-- Desktop Sidebar (216px, exact match to screenshots) -->
+    <aside id="desktopSidebar" class="hidden md:flex md:flex-col w-56 fixed inset-y-0 left-0 z-30 border-r border-white/10 sidebar-smoke">
+      <!-- Official Compact Corner Logo -->
+      <div class="flex flex-col items-center pt-4 pb-3 px-4 border-b border-white/5">
+        <button type="button" onclick="navigate('inicio')" class="group focus:outline-none" title="PURGATÓRIO UNDER — Início">
+          <img src="" data-brand-logo="1" alt="Logo Oficial PURGATÓRIO UNDER" class="w-24 lg:w-28 h-auto object-contain transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_14px_rgba(0,255,65,0.26)]" />
+        </button>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="flex-1 px-2.5 py-4 space-y-1 overflow-y-auto" aria-label="Navegação Principal">
+        <button type="button" data-nav="inicio" onclick="navigate('inicio')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="home" class="w-4 h-4"></i><span>Início</span>
+        </button>
+        <button type="button" data-nav="explorar" onclick="navigate('explorar')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="search" class="w-4 h-4"></i><span>Explorar</span>
+        </button>
+        <button type="button" data-nav="artistas" onclick="navigate('artistas')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="users" class="w-4 h-4"></i><span>Artistas</span>
+        </button>
+        <button type="button" data-nav="playlists" onclick="navigate('playlists')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="list-music" class="w-4 h-4"></i><span>Playlists</span>
+        </button>
+        <button type="button" data-nav="eventos" onclick="navigate('eventos')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="calendar" class="w-4 h-4"></i><span>Eventos</span>
+        </button>
+        <button type="button" data-nav="sobre" onclick="navigate('sobre')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="info" class="w-4 h-4"></i><span>Sobre</span>
+        </button>
+        <button type="button" data-nav="contato" onclick="navigate('contato')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300 hover:text-white hover:bg-white/5">
+          <i data-lucide="mail" class="w-4 h-4"></i><span>Contato</span>
+        </button>
+      </nav>
+
+      <!-- Tagline, Socials & Discreet Small ADM Tab -->
+      <div class="px-4 py-4 border-t border-white/10 text-center space-y-3">
+        <p class="font-tech text-[11px] tracking-[0.26em] text-gray-400 uppercase leading-relaxed">
+          MÚSICA<br/>ELETRÔNICA<br/>INDEPENDENTE
+        </p>
+        <div class="flex items-center justify-center gap-3.5 text-gray-300">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition-colors" title="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition-colors" title="SoundCloud"><i data-lucide="cloud" class="w-4 h-4"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition-colors" title="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+          <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition-colors" title="Spotify"><i data-lucide="disc-3" class="w-4 h-4"></i></a>
+        </div>
+        <div class="pt-2 border-t border-white/5">
+          <button type="button" onclick="openAdminGate()" id="sidebarAdmBtn" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md bg-black/50 hover:bg-neon/10 border border-white/10 hover:border-neon/50 text-[11px] font-tech tracking-wider uppercase text-gray-400 hover:text-neon transition-all">
+            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span id="sidebarAdmLabel">Aba ADM</span></span>
+            <span id="sidebarAdmDot" class="w-1.5 h-1.5 rounded-full bg-gray-600"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawerBackdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden md:hidden"></div>
+    <aside id="mobileDrawer" class="fixed inset-y-0 left-0 w-64 z-50 border-r border-white/10 sidebar-smoke transform -translate-x-full transition-transform duration-200 md:hidden flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <img src="" data-brand-logo="1" alt="Logo" class="w-10 h-auto object-contain" />
+          <span class="metallic-title text-sm">PURGATÓRIO UNDER</span>
+        </div>
+        <button type="button" onclick="toggleMobileMenu(false)" class="p-1.5 text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <button type="button" data-nav="inicio" onclick="navigate('inicio'); toggleMobileMenu(false)" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="home" class="w-4 h-4"></i><span>Início</span></button>
+        <button type="button" data-nav="explorar" onclick="navigate('explorar'); toggleMobileMenu(false)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="search" class="w-4 h-4"></i><span>Explorar</span></button>
+        <button type="button" data-nav="artistas" onclick="navigate('artistas'); toggleMobileMenu(false)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="users" class="w-4 h-4"></i><span>Artistas</span></button>
+        <button type="button" data-nav="playlists" onclick="navigate('playlists'); toggleMobileMenu(false)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="list-music" class="w-4 h-4"></i><span>Playlists</span></button>
+        <button type="button" data-nav="eventos" onclick="navigate('eventos'); toggleMobileMenu(false)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="calendar" class="w-4 h-4"></i><span>Eventos</span></button>
+        <button type="button" data-nav="sobre" onclick="navigate('sobre'); toggleMobileMenu(false)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="info" class="w-4 h-4"></i><span>Sobre</span></button>
+        <button type="button" data-nav="contato" onclick="navigate('contato'); toggleMobileMenu(false)" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-gray-300"><i data-lucide="mail" class="w-4 h-4"></i><span>Contato</span></button>
+      </nav>
+      <div class="p-4 border-t border-white/10">
+        <button type="button" onclick="toggleMobileMenu(false); openAdminGate()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-tech tracking-wider uppercase text-gray-300 hover:border-neon hover:text-neon">
+          <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-neon"></i>PURGATÓRIO ADMIN</span>
+          <span id="mobileAdmStatus" class="text-[10px] text-gray-500">RESTRITO</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 md:ml-56">
+
+      <!-- Sticky Top Bar (Exact Screenshot Layout) -->
+      <header class="sticky top-0 z-20 bg-obsidian/92 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 md:hidden">
+            <button type="button" onclick="toggleMobileMenu(true)" class="p-2 rounded-lg bg-panel border border-white/10 text-gray-300 hover:text-neon" aria-label="Menu">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button type="button" onclick="navigate('inicio')" class="flex items-center">
+              <img src="" data-brand-logo="1" alt="PURGATÓRIO UNDER" class="w-9 h-auto object-contain" />
+            </button>
+          </div>
+
+          <!-- Search Input Pill -->
+          <div class="flex-1 max-w-md relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none"></i>
+            <input id="globalSearchInput" type="search" inputmode="search" placeholder="Buscar artistas, faixas..." oninput="handleGlobalSearch(this.value)" class="w-full bg-panel border border-white/15 focus:border-neon rounded-full pl-10 pr-10 py-2 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition-colors" />
+            <button type="button" onclick="focusWithKeyboard('globalSearchInput')" title="Abrir Teclado" class="absolute right-2.5 p-1 text-gray-400 hover:text-neon">
+              <i data-lucide="keyboard" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Right Utility Controls: DJ EQ + Keyboard + Bell + Small ADM Button -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleEqPanel()" title="Equalizador DJ 3 Bandas" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-panel border border-white/10 hover:border-neon/60 text-xs text-gray-300 hover:text-neon transition-colors">
+              <i data-lucide="sliders-vertical" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline font-tech uppercase tracking-wider">EQ</span>
+            </button>
+
+            <button type="button" onclick="openKeyboardForActive()" title="Abrir Teclado Virtual" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-panel border border-white/10 hover:border-neon/60 text-xs text-gray-300 hover:text-neon transition-colors">
+              <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+              <span class="hidden lg:inline font-tech uppercase tracking-wider">Teclado</span>
+            </button>
+
+            <button type="button" onclick="showToast('PURGATÓRIO UNDER v3.0 — Portal Público Ativo')" class="p-2 rounded-full bg-panel border border-white/10 text-gray-300 hover:text-neon relative" title="Notificações">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="w-1.5 h-1.5 rounded-full bg-neon absolute top-2 right-2"></span>
+            </button>
+
+            <button type="button" id="topAdmBtn" onclick="openAdminGate()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-panel border border-white/15 hover:border-neon text-xs font-tech tracking-wider uppercase text-gray-300 hover:text-neon transition-all" title="Acesso ADM Exclusivo (purgatoriounder@gmail.com)">
+              <i data-lucide="user-circle-2" class="w-4 h-4"></i>
+              <span id="topAdmText" class="text-[11px]">ADM</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Admin Toolbar (Visible ONLY when authenticated) -->
+      <div id="adminActiveBanner" class="hidden bg-[#06140a] border-b border-neon/40 px-4 py-2">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 text-neon font-tech uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+            <span>PURGATÓRIO ADMIN v3.0</span>
+            <span class="text-gray-400 normal-case font-sans hidden sm:inline">• purgatoriounder@gmail.com</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="openAdminModal('track')" class="px-2.5 py-1 rounded bg-neon/15 border border-neon/40 text-neon hover:bg-neon hover:text-black font-semibold">+ Faixa &amp; Capa</button>
+            <button type="button" onclick="openAdminModal('artist')" class="px-2.5 py-1 rounded bg-neon/15 border border-neon/40 text-neon hover:bg-neon hover:text-black font-semibold">+ Artista</button>
+            <button type="button" onclick="openAdminModal('playlist')" class="px-2.5 py-1 rounded bg-neon/15 border border-neon/40 text-neon hover:bg-neon hover:text-black font-semibold">+ Playlist</button>
+            <button type="button" onclick="openAdminModal('event')" class="px-2.5 py-1 rounded bg-neon/15 border border-neon/40 text-neon hover:bg-neon hover:text-black font-semibold">+ Evento</button>
+            <button type="button" onclick="openAdminModal('banner')" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 text-white hover:border-neon font-semibold">Banners</button>
+            <button type="button" onclick="openAdminModal('dashboard')" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 text-white hover:border-neon font-semibold">Painel &amp; Backup</button>
+            <button type="button" onclick="logoutAdmin()" class="px-2 py-1 rounded bg-red-500/15 border border-red-500/40 text-red-400 hover:bg-red-500 hover:text-white">Sair</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Main Page Container -->
+      <main id="pageContainer" class="flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-6"></main>
+    </div>
+  </div>
+
+  <!-- Live 3-Band DJ Equalizer Popover (Web Audio API BiquadFilters) -->
+  <div id="eqPanel" class="hidden fixed right-4 bottom-24 z-40 w-72 bg-panel/98 backdrop-blur-xl border border-neon/40 rounded-2xl p-4 shadow-[0_0_35px_rgba(0,255,65,0.16)] space-y-3.5">
+    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sliders-vertical" class="w-4 h-4 text-neon"></i>
+        <span class="font-display text-sm uppercase tracking-wider text-white">Equalizador DJ Live</span>
+      </div>
+      <button type="button" onclick="toggleEqPanel()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 text-[11px] font-tech uppercase">
+      <button type="button" onclick="applyEqPreset('flat')" class="px-2 py-1 rounded bg-white/5 hover:bg-neon/20 hover:text-neon border border-white/10">Flat</button>
+      <button type="button" onclick="applyEqPreset('hardtechno')" class="px-2 py-1 rounded bg-neon/15 text-neon border border-neon/40">Hard Techno</button>
+      <button type="button" onclick="applyEqPreset('industrial')" class="px-2 py-1 rounded bg-white/5 hover:bg-neon/20 hover:text-neon border border-white/10">Industrial Sub</button>
+      <button type="button" onclick="applyEqPreset('warehouse')" class="px-2 py-1 rounded bg-white/5 hover:bg-neon/20 hover:text-neon border border-white/10">Warehouse</button>
+    </div>
+    <div class="space-y-2.5 text-xs">
+      <div>
+        <div class="flex justify-between font-tech text-gray-300 mb-1"><span>SUB-BASS (60Hz)</span><span id="eqLowVal" class="text-neon">0 dB</span></div>
+        <input id="eqLowSlider" type="range" min="-12" max="12" step="1" value="0" oninput="updateEqBand('low', this.value)" class="neon-range w-full" />
+      </div>
+      <div>
+        <div class="flex justify-between font-tech text-gray-300 mb-1"><span>MID PUNCH (1kHz)</span><span id="eqMidVal" class="text-neon">0 dB</span></div>
+        <input id="eqMidSlider" type="range" min="-12" max="12" step="1" value="0" oninput="updateEqBand('mid', this.value)" class="neon-range w-full" />
+      </div>
+      <div>
+        <div class="flex justify-between font-tech text-gray-300 mb-1"><span>HIGH CRISPY (10kHz)</span><span id="eqHighVal" class="text-neon">0 dB</span></div>
+        <input id="eqHighSlider" type="range" min="-12" max="12" step="1" value="0" oninput="updateEqBand('high', this.value)" class="neon-range w-full" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue Drawer -->
+  <div id="queueDrawer" class="hidden fixed right-4 bottom-24 z-40 w-80 max-w-[92vw] max-h-96 bg-panel/98 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+      <span class="font-display text-sm uppercase tracking-wider text-white">Fila de Reprodução</span>
+      <button type="button" onclick="toggleQueueDrawer()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="queueList" class="p-3 space-y-2 overflow-y-auto text-xs"></div>
+  </div>
+
+  <!-- Persistent Bottom Audio Player (Exact Reference Bar + Advanced Controls) -->
+  <footer id="persistentPlayer" class="fixed bottom-0 inset-x-0 z-30 bg-[#070908]/96 backdrop-blur-xl border-t border-white/10 px-3 sm:px-5 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Track Cover + Album Font Meta -->
+      <div class="flex items-center gap-3 min-w-0 w-44 sm:w-64">
+        <div class="w-11 h-11 rounded-md overflow-hidden bg-black border border-white/10 flex-shrink-0 flex items-center justify-center">
+          <img id="playerCover" src="" data-brand-logo="1" alt="Capa" class="w-full h-full object-contain p-1" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="playerTitle" class="album-title-font text-sm sm:text-base leading-tight truncate">Aguardando Faixa</div>
+          <div id="playerArtist" class="album-artist-font text-[11px] truncate">PURGATÓRIO UNDER</div>
+        </div>
+      </div>
+
+      <!-- Center Playback + Live Green Neon FFT Waveform -->
+      <div class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 max-w-2xl">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="shuffleBtn" onclick="toggleShuffle()" class="hidden sm:inline-flex text-gray-500 hover:text-neon p-1" title="Aleatório">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" onclick="playPrevTrack()" class="text-gray-200 hover:text-neon p-1" title="Anterior">
+            <i data-lucide="skip-back" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="playPauseBtn" onclick="togglePlayPause()" class="w-10 h-10 rounded-full border-2 border-neon bg-neon/10 hover:bg-neon/25 text-neon flex items-center justify-center shadow-[0_0_16px_rgba(0,255,65,0.35)] transition-all" title="Play / Pause (Espaço)">
+            <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+          </button>
+          <button type="button" onclick="playNextTrack()" class="text-gray-200 hover:text-neon p-1" title="Próxima">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="repeatBtn" onclick="toggleRepeat()" class="hidden sm:inline-flex text-gray-500 hover:text-neon p-1" title="Repetir">
+            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="w-full flex items-center gap-2.5">
+          <canvas id="waveformCanvas" width="320" height="34" onclick="seekFromWaveform(event)" class="w-full h-8 cursor-pointer rounded bg-white/[0.015]"></canvas>
+          <span id="playerTime" class="text-[11px] font-tech text-gray-300 whitespace-nowrap tabular-nums">00:00 / 00:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Speed, Volume, EQ, Queue, Fullscreen Visualizer -->
+      <div class="hidden md:flex items-center gap-2.5 w-60 justify-end">
+        <button type="button" id="speedBtn" onclick="cyclePlaybackSpeed()" class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-tech text-gray-300 hover:text-neon hover:border-neon/50" title="Velocidade">1.0x</button>
+        <button type="button" onclick="toggleMute()" class="text-gray-300 hover:text-neon" title="Silenciar (M)"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.9" oninput="setVolume(this.value)" class="neon-range w-16" aria-label="Volume" />
+        <button type="button" onclick="toggleEqPanel()" class="text-gray-300 hover:text-neon p-1" title="Equalizador DJ"><i data-lucide="sliders-vertical" class="w-4 h-4"></i></button>
+        <button type="button" onclick="toggleQueueDrawer()" class="text-gray-300 hover:text-neon p-1" title="Fila"><i data-lucide="list-video" class="w-4 h-4"></i></button>
+        <button type="button" onclick="openExpandedPlayer()" class="text-gray-300 hover:text-neon p-1" title="Modo Club Visualizer (F)"><i data-lucide="maximize-2" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Club Visualizer Player Modal -->
+  <div id="expandedPlayerModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-panel border border-neon/35 rounded-3xl p-6 sm:p-8 text-center relative shadow-[0_0_70px_rgba(0,255,65,0.16)]">
+      <button type="button" onclick="closeExpandedPlayer()" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/35 text-[10px] font-tech uppercase tracking-widest text-neon mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse"></span>
+        <span id="expSourceBadge">PURGATÓRIO UNDER • CLUB ENGINE</span>
+      </div>
+      <img id="expCover" src="" data-brand-logo="1" alt="Capa" class="w-56 h-56 mx-auto rounded-2xl object-cover border border-neon/30 bg-black mb-5 shadow-[0_0_30px_rgba(0,255,65,0.14)]" />
+      <h3 id="expTitle" class="metallic-title text-3xl mb-1">Aguardando Faixa</h3>
+      <p id="expArtist" class="album-artist-font text-sm text-neon mb-4">PURGATÓRIO UNDER</p>
+      <canvas id="fullscreenWaveCanvas" width="440" height="72" onclick="seekFromWaveform(event)" class="w-full h-16 rounded-xl bg-black/60 border border-white/10 mb-5 cursor-pointer"></canvas>
+      <div class="flex items-center justify-center gap-5">
+        <button type="button" onclick="playPrevTrack()" class="p-3 rounded-full bg-white/5 hover:bg-white/10 text-white"><i data-lucide="skip-back" class="w-5 h-5"></i></button>
+        <button type="button" onclick="togglePlayPause()" class="w-14 h-14 rounded-full border-2 border-neon bg-neon/15 text-neon flex items-center justify-center shadow-[0_0_24px_rgba(0,255,65,0.4)]"><i data-lucide="play" class="w-6 h-6 fill-current"></i></button>
+        <button type="button" onclick="playNextTrack()" class="p-3 rounded-full bg-white/5 hover:bg-white/10 text-white"><i data-lucide="skip-forward" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADM OTP Login Modal (Strictly purgatoriounder@gmail.com) -->
+  <div id="admLoginModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-panel border border-white/15 rounded-2xl p-6 shadow-2xl relative">
+      <button type="button" onclick="closeAdmLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-neon/10 border border-neon/40 flex items-center justify-center text-neon">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="metallic-title text-xl">PURGATÓRIO ADMIN</h2>
+          <p class="text-xs text-gray-400">Exclusivo via código OTP em purgatoriounder@gmail.com</p>
+        </div>
+      </div>
+
+      <div id="otpStep1" class="space-y-4">
+        <div>
+          <label class="block text-xs font-tech uppercase tracking-wider text-gray-400 mb-1.5">E-mail do Proprietário</label>
+          <div class="relative flex items-center">
+            <input id="admEmailInput" type="email" inputmode="email" value="purgatoriounder@gmail.com" placeholder="purgatoriounder@gmail.com" class="w-full bg-obsidian border border-white/15 focus:border-neon rounded-lg px-3.5 py-2.5 pr-10 text-sm text-white focus:outline-none" />
+            <button type="button" onclick="focusWithKeyboard('admEmailInput')" class="absolute right-2.5 text-gray-400 hover:text-neon"><i data-lucide="keyboard" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <button type="button" onclick="requestAdminOtp()" class="w-full py-2.5 rounded-lg btn-neon-solid font-tech uppercase tracking-widest text-sm">Enviar Código de 6 Dígitos</button>
+      </div>
+
+      <div id="otpStep2" class="hidden space-y-4">
+        <div id="otpPreviewHint" class="p-3 rounded-lg bg-neon/10 border border-neon/35 text-xs text-neon font-mono"></div>
+        <div>
+          <label class="block text-xs font-tech uppercase tracking-wider text-gray-400 mb-1.5">Código OTP</label>
+          <div class="relative flex items-center">
+            <input id="admOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" class="w-full bg-obsidian border border-white/15 focus:border-neon rounded-lg px-4 py-3 text-center text-xl tracking-[0.45em] font-mono text-neon focus:outline-none" />
+            <button type="button" onclick="focusWithKeyboard('admOtpInput')" class="absolute right-3 text-gray-400 hover:text-neon"><i data-lucide="keyboard" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="resetOtpSteps()" class="px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Voltar</button>
+          <button type="button" onclick="verifyAdminOtp()" class="flex-1 py-2.5 rounded-lg btn-neon-solid font-tech uppercase tracking-widest text-sm">Validar &amp; Abrir Painel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PURGATÓRIO ADMIN v3.0 Studio Modal (Includes Underground Cover Studio!) -->
+  <div id="adminStudioModal" class="hidden fixed inset-0 z-50 bg-black/88 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-3xl max-h-[92vh] bg-panel border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-obsidian/80">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-neon"></i>
+          <h2 class="metallic-title text-lg sm:text-xl">PURGATÓRIO ADMIN — ESTÚDIO DE PUBLICAÇÃO</h2>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="p-1.5 text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="flex overflow-x-auto gap-1 px-4 py-2.5 border-b border-white/10 bg-carbon text-xs font-tech uppercase tracking-wider">
+        <button type="button" data-admtab="track" onclick="switchAdminTab('track')" class="adm-tab px-3 py-1.5 rounded-md whitespace-nowrap">Faixas &amp; Estúdio de Capas</button>
+        <button type="button" data-admtab="artist" onclick="switchAdminTab('artist')" class="adm-tab px-3 py-1.5 rounded-md whitespace-nowrap">Artistas</button>
+        <button type="button" data-admtab="playlist" onclick="switchAdminTab('playlist')" class="adm-tab px-3 py-1.5 rounded-md whitespace-nowrap">Playlists</button>
+        <button type="button" data-admtab="event" onclick="switchAdminTab('event')" class="adm-tab px-3 py-1.5 rounded-md whitespace-nowrap">Eventos</button>
+        <button type="button" data-admtab="banner" onclick="switchAdminTab('banner')" class="adm-tab px-3 py-1.5 rounded-md whitespace-nowrap">Carrossel Hero</button>
+        <button type="button" data-admtab="dashboard" onclick="switchAdminTab('dashboard')" class="adm-tab px-3 py-1.5 rounded-md whitespace-nowrap">Gerenciar &amp; Backup</button>
+      </div>
+
+      <div id="adminStudioBody" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Built-in PT-BR Virtual Keyboard -->
+  <div id="virtualKeyboard" class="hidden fixed bottom-0 inset-x-0 z-[60] bg-[#080b0a]/98 backdrop-blur-xl border-t-2 border-neon/50 p-2.5 sm:p-3 shadow-[0_-12px_40px_rgba(0,0,0,0.92)]">
+    <div class="max-w-3xl mx-auto space-y-1.5">
+      <div class="flex items-center justify-between text-xs pb-1 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <i data-lucide="keyboard" class="w-4 h-4 text-neon"></i>
+          <span class="font-tech uppercase tracking-wider text-neon">Teclado Integrado PT-BR</span>
+          <span id="vkTargetLabel" class="text-gray-400 truncate max-w-[160px] sm:max-w-xs"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="vkToggleCaps()" id="vkCapsBtn" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-gray-300 hover:border-neon">MAIÚSC</button>
+          <button type="button" onclick="closeVirtualKeyboard()" class="px-3 py-1 rounded bg-neon text-black font-bold text-[11px]">Concluir</button>
+        </div>
+      </div>
+      <div id="vkRows" class="space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="hidden fixed top-16 right-4 z-[70] max-w-sm bg-panel border border-neon/50 text-white px-4 py-3 rounded-xl shadow-[0_0_24px_rgba(0,255,65,0.22)] text-xs sm:text-sm flex items-center gap-2.5">
+    <i data-lucide="zap" class="w-4 h-4 text-neon flex-shrink-0"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PURGATÓRIO UNDER v3.0 — ULTRA UNDERGROUND ENGINE
+    // Exact 4-Screen Design + Empty Fillable Grids + Underground Cover Studio
+    // + 3-Band Live DJ EQ + Direct Google Drive Stream + ADM OTP
+    // =========================================================================
+    const OWNER_EMAIL = 'purgatoriounder@gmail.com';
+    const STORAGE_KEY = 'purgatorio_under_v3_state';
+    const LOGO_SRC = './assets/logo-purgatorio-under.webp';
+
+    // Default Empty State (Grades prontas e vazias para preencher com seus sets e capas!)
+    function createEmptyState() {
+      return {
+        heroSlides: [
+          {
+            id: 'slide_1',
+            titleTop: 'PURGATÓRIO',
+            titleBottom: 'UNDER',
+            subtitle: 'MÚSICA ELETRÔNICA INDEPENDENTE',
+            ctaLabel: 'OUVIR AGORA',
+            bannerImage: ''
+          },
+          {
+            id: 'slide_2',
+            titleTop: 'HARD TECHNO',
+            titleBottom: 'INDUSTRIAL',
+            subtitle: 'COLETIVO MINEIRO • BELO HORIZONTE',
+            ctaLabel: 'EXPLORAR SETS',
+            bannerImage: ''
+          },
+          {
+            id: 'slide_3',
+            titleTop: 'PRÓXIMOS',
+            titleBottom: 'EVENTOS',
+            subtitle: 'CENA UNDERGROUND SEM CONCESSÕES',
+            ctaLabel: 'VER AGENDA',
+            bannerImage: ''
+          }
+        ],
+        about: {
+          headline: 'COLETIVO MINEIRO DE MÚSICA ELETRÔNICA UNDERGROUND',
+          description: 'A PURGATÓRIO UNDER é um coletivo independente de Belo Horizonte – MG focado em Hard Techno, Industrial Techno, Hardgroove e vertentes sombrias da música eletrônica. Portal público aberto sem cadastro, com transmissão direta dos sets no site e curadoria exclusiva do coletivo.',
+          city: 'Belo Horizonte, MG — Brasil',
+          email: 'purgatoriounder@gmail.com',
+          domain: 'https://www.purgatoriounder.under'
+        },
+        artists: [],
+        tracks: [],
+        playlists: [],
+        events: [],
+        favorites: [],
+        followedArtists: []
+      };
+    }
+
+    let state = loadState();
+    let currentRoute = 'inicio';
+    let heroSlideIndex = 0;
+    let selectedArtistId = null;
+    let selectedArtistTab = 'faixas';
+    let artistTrackLayout = 'grid'; // 'grid' (b77e797c) or 'list' (0a6bad13)
+    let searchQuery = '';
+    let exploreGenre = 'Todos';
+
+    // Admin State
+    let isAdmin = false;
+    let pendingAdminTab = 'track';
+    let generatedDemoOtp = '';
+    let activeAdminTab = 'track';
+    let inlineContext = null;
+    let coverPreviewRawImage = null;
+    let processedCoverDataUrl = '';
+
+    // Audio & Web Audio API DJ EQ State
+    let currentTrackId = null;
+    let isPlaying = false;
+    let isMuted = false;
+    let isShuffle = false;
+    let repeatMode = 'off'; // 'off' | 'all' | 'one'
+    let playbackSpeeds = [1.0, 1.1, 1.25, 0.85];
+    let speedIndex = 0;
+
+    let audioCtx = null;
+    let analyser = null;
+    let lowFilter = null;
+    let midFilter = null;
+    let highFilter = null;
+    let audioSourceNode = null;
+    let freqData = null;
+
+    // Virtual Keyboard State
+    let vkTargetInput = null;
+    let vkUpper = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return Object.assign(createEmptyState(), JSON.parse(raw));
+      } catch (e) {}
+      return createEmptyState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function uid(p) { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function normalizeEmail(e) {
+      return String(e || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function extractDriveFileId(url) {
+      if (!url) return null;
+      const patterns = [/\/file\/d\/([a-zA-Z0-9_-]{15,})/, /[?&]id=([a-zA-Z0-9_-]{15,})/, /\/d\/([a-zA-Z0-9_-]{15,})/];
+      for (const p of patterns) { const m = String(url).match(p); if (m) return m[1]; }
+      return null;
+    }
+    function resolveStreamUrl(track) {
+      if (!track) return '';
+      if (track.audioDataUrl) return track.audioDataUrl;
+      if (track.driveFileId) {
+        return 'https://docs.google.com/uc?export=download&id=' + encodeURIComponent(track.driveFileId);
+      }
+      return track.audioUrl || '';
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById('mobileDrawerBackdrop').classList.toggle('hidden', !open);
+      document.getElementById('mobileDrawer').classList.toggle('-translate-x-full', !open);
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function navigate(route, artistId) {
+      currentRoute = route;
+      if (artistId) { selectedArtistId = artistId; selectedArtistTab = 'faixas'; }
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === (route === 'perfil' ? 'artistas' : route));
+      });
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      if (searchQuery && currentRoute !== 'explorar') {
+        currentRoute = 'explorar';
+        document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === 'explorar'));
+      }
+      renderCurrentPage();
+    }
+
+    function stepHeroSlide(delta) {
+      const total = state.heroSlides.length || 1;
+      heroSlideIndex = (heroSlideIndex + delta + total) % total;
+      renderCurrentPage();
+    }
+
+    function setHeroSlide(idx) {
+      heroSlideIndex = idx;
+      renderCurrentPage();
+    }
+
+    function getPublished(list) {
+      return isAdmin ? list : list.filter(x => x.status !== 'draft');
+    }
+
+    // =========================================================================
+    // INLINE EDITING IN EXACT UNDERGROUND DESIGN FONT
+    // =========================================================================
+    function renderEditable(text, entityType, entityId, field, extraClass) {
+      if (!isAdmin) return `<span class="${extraClass}">${esc(text)}</span>`;
+      return `
+        <span class="inline-flex items-center gap-1.5">
+          <span class="${extraClass}">${esc(text)}</span>
+          <button type="button" onclick="event.stopPropagation(); promptInlineEdit('${entityType}','${entityId}','${field}')" class="p-1 rounded bg-neon/15 border border-neon/40 text-neon hover:bg-neon hover:text-black" title="Editar na fonte do design">
+            <i data-lucide="pencil" class="w-3 h-3"></i>
+          </button>
+        </span>
+      `;
+    }
+
+    function promptInlineEdit(entityType, entityId, field) {
+      let currentVal = '';
+      if (entityType === 'hero') {
+        const sl = state.heroSlides[heroSlideIndex];
+        if (sl) currentVal = sl[field] || '';
+      } else if (entityType === 'artist') {
+        const a = state.artists.find(x => x.id === entityId);
+        if (a) currentVal = a[field] || '';
+      } else if (entityType === 'track') {
+        const t = state.tracks.find(x => x.id === entityId);
+        if (t) currentVal = t[field] || '';
+      } else if (entityType === 'playlist') {
+        const p = state.playlists.find(x => x.id === entityId);
+        if (p) currentVal = p[field] || '';
+      }
+      openAdminModal('inline', { entityType, entityId, field, currentVal });
+    }
+
+    // =========================================================================
+    // FAVORITES & FOLLOW (Interactive User Engagement)
+    // =========================================================================
+    function toggleFavoriteTrack(trackId) {
+      const idx = state.favorites.indexOf(trackId);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(trackId);
+      saveState();
+      renderCurrentPage();
+    }
+
+    function toggleFollowArtist(artistId) {
+      const idx = state.followedArtists.indexOf(artistId);
+      if (idx >= 0) { state.followedArtists.splice(idx, 1); showToast('Deixou de seguir artista.'); }
+      else { state.followedArtists.push(artistId); showToast('Seguindo artista na PURGATÓRIO UNDER!'); }
+      saveState();
+      renderCurrentPage();
+    }
+
+    // =========================================================================
+    // EMPTY SLOT CARDS (Exact Grid Proportions Matching the 4 Reference Screens!)
+    // =========================================================================
+    function renderEmptyTrackSlot(num) {
+      return `
+        <article onclick="openAdminGate('track')" class="ug-empty-slot rounded-xl overflow-hidden flex flex-col cursor-pointer group">
+          <div class="relative aspect-[4/3] bg-gradient-to-b from-[#111715] to-[#070908] flex flex-col items-center justify-center p-4 text-center">
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 border border-white/10 text-[11px] font-tech text-gray-500">00:00</span>
+            <div class="w-10 h-10 rounded-full border border-neon/40 bg-neon/5 group-hover:bg-neon group-hover:text-black text-neon flex items-center justify-center mb-2 transition-colors">
+              <i data-lucide="plus" class="w-5 h-5"></i>
+            </div>
+            <span class="album-title-font text-xs uppercase tracking-widest text-gray-400 group-hover:text-neon">Enviar Capa &amp; Set</span>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="album-title-font text-base uppercase text-gray-500">Grade Vazia #${num}</h3>
+              <p class="album-artist-font text-[11px] text-gray-600">PRONTO PARA PREENCHER</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-gray-600">
+              <div class="flex items-center gap-2">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+              </div>
+              <span class="w-8 h-8 rounded-full border border-neon/40 text-neon/60 group-hover:border-neon group-hover:text-neon flex items-center justify-center">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEmptyPlaylistSlot(num) {
+      return `
+        <article onclick="openAdminGate('playlist')" class="ug-empty-slot rounded-xl overflow-hidden cursor-pointer group">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#0e1511] via-[#090c0b] to-[#050706] p-4 flex flex-col justify-between">
+            <div class="flex justify-end">
+              <span class="px-2 py-0.5 rounded bg-black/70 border border-neon/30 text-[10px] font-tech uppercase text-neon">+ Nova Playlist</span>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <h3 class="album-title-font text-lg uppercase text-gray-400 group-hover:text-white leading-tight">Playlist Vazia #${num}</h3>
+                <p class="text-xs font-tech text-gray-500 mt-0.5">0 faixas • Clique para criar</p>
+              </div>
+              <span class="w-8 h-8 rounded-full border border-neon/50 text-neon flex items-center justify-center group-hover:bg-neon group-hover:text-black transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEmptyArtistSplitSlot() {
+      return `
+        <article onclick="openAdminGate('artist')" class="ug-empty-slot rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 cursor-pointer group">
+          <div class="md:col-span-5 bg-gradient-to-b from-[#111614] to-[#070908] min-h-[210px] flex flex-col items-center justify-center p-6 text-center border-b md:border-b-0 md:border-r border-white/10">
+            <div class="w-14 h-14 rounded-full border border-neon/40 bg-neon/10 text-neon group-hover:bg-neon group-hover:text-black flex items-center justify-center mb-3 transition-colors">
+              <i data-lucide="user-plus" class="w-6 h-6"></i>
+            </div>
+            <span class="album-title-font text-sm uppercase tracking-wider text-gray-300 group-hover:text-neon">Enviar Foto do Artista</span>
+          </div>
+          <div class="md:col-span-7 p-6 flex flex-col justify-center gap-3">
+            <div>
+              <h3 class="metallic-title text-2xl sm:text-3xl opacity-75 group-hover:opacity-100">CADASTRAR ARTISTA</h3>
+              <p class="text-xs text-gray-500 mt-1 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-neon"></i><span>Belo Horizonte, Brasil</span></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full border border-neon/40 text-xs font-tech text-gray-400">Hardtechno</span>
+              <span class="px-3 py-1 rounded-full border border-neon/40 text-xs font-tech text-gray-400">Industrial</span>
+              <span class="px-3 py-1 rounded-full border border-neon/40 text-xs font-tech text-gray-400">Dark Techno</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-500">Grade pronta para preencher com os DJs oficiais da PURGATÓRIO UNDER. Clique para abrir o painel de criação.</p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <span class="px-4 py-1.5 rounded-full border border-neon/50 bg-black/60 text-xs text-gray-300 inline-flex items-center gap-1.5"><i data-lucide="instagram" class="w-3.5 h-3.5 text-neon"></i>Instagram</span>
+              <span class="px-4 py-1.5 rounded-full border border-neon/50 bg-black/60 text-xs text-gray-300 inline-flex items-center gap-1.5"><i data-lucide="cloud" class="w-3.5 h-3.5 text-neon"></i>SoundCloud</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEmptyEventSlot() {
+      return `
+        <article onclick="openAdminGate('event')" class="ug-empty-slot rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer group">
+          <div class="flex items-center gap-4">
+            <div class="w-16 text-center pr-4 border-r border-neon/40">
+              <div class="text-2xl font-display font-bold text-gray-500 leading-none">--</div>
+              <div class="text-xs font-tech uppercase tracking-widest text-neon mt-1">MÊS</div>
+            </div>
+            <div>
+              <h3 class="metallic-title text-lg opacity-80 group-hover:opacity-100">GRADE DE EVENTO VAZIA</h3>
+              <p class="text-xs text-gray-500 mt-0.5">Belo Horizonte - MG • Clique para cadastrar a próxima festa</p>
+            </div>
+          </div>
+          <span class="px-4 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider inline-flex items-center gap-1.5">
+            <span>Cadastrar Evento</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // POPULATED CARD COMPONENTS (Exact Album Typography & Controls)
+    // =========================================================================
+    function renderTrackCard(track, compactHeart) {
+      const artist = state.artists.find(a => a.id === track.artistId);
+      const artistName = artist ? artist.name : (track.artistName || 'PURGATÓRIO UNDER');
+      const isCurrent = currentTrackId === track.id;
+      const isFav = state.favorites.includes(track.id);
+      const cover = track.coverImage || LOGO_SRC;
+      const coverCls = track.coverImage ? 'object-cover' : 'object-contain p-6 bg-black';
+
+      return `
+        <article class="ug-card rounded-xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-black overflow-hidden group cursor-pointer" onclick="playTrackById('${track.id}')">
+            <img src="${cover}" alt="${esc(track.title)}" class="w-full h-full ${coverCls} transition-transform duration-300 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30"></div>
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 border border-white/10 text-[11px] font-tech text-gray-200">${esc(track.duration || 'SET')}</span>
+            ${track.status === 'draft' ? '<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-yellow-500/20 border border-yellow-500/50 text-[10px] font-tech uppercase text-yellow-300">Rascunho</span>' : ''}
+            ${track.driveFileId ? '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 border border-neon/40 text-[10px] font-tech uppercase text-neon">Drive Direct</span>' : ''}
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+            <div>
+              <h3 class="text-base leading-tight">
+                ${renderEditable(track.title, 'track', track.id, 'title', 'album-title-font')}
+              </h3>
+              <button type="button" onclick="${artist ? `navigate('perfil','${artist.id}')` : ''}" class="album-artist-font text-[11px] hover:text-neon mt-0.5 text-left block truncate w-full">
+                ${esc(artistName)}
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5">
+              <div class="flex items-center gap-2 text-gray-400">
+                ${compactHeart
+                  ? `<span class="text-[11px] font-tech text-gray-400">${esc(track.duration || 'SET')}</span>`
+                  : `${track.instagramUrl ? `<a href="${esc(track.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-neon"><i data-lucide="instagram" class="w-3.5 h-3.5"></i></a>` : ''}
+                     ${track.soundcloudUrl ? `<a href="${esc(track.soundcloudUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-neon"><i data-lucide="cloud" class="w-3.5 h-3.5"></i></a>` : ''}`
+                }
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleFavoriteTrack('${track.id}')" class="${isFav ? 'text-neon' : 'text-gray-400 hover:text-neon'} p-1" title="Favoritar">
+                  <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                </button>
+                <button type="button" onclick="playTrackById('${track.id}')" class="w-8 h-8 rounded-full border ${isCurrent && isPlaying ? 'border-neon bg-neon text-black' : 'border-neon bg-neon/10 text-neon hover:bg-neon hover:text-black'} flex items-center justify-center transition-all" title="Tocar no player do site">
+                  <i data-lucide="${isCurrent && isPlaying ? 'pause' : 'play'}" class="w-3.5 h-3.5 fill-current"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPlaylistCard(pl) {
+      const count = (pl.trackIds || []).length;
+      const cover = pl.coverImage || LOGO_SRC;
+      return `
+        <article onclick="playPlaylistById('${pl.id}')" class="ug-card rounded-xl overflow-hidden cursor-pointer group">
+          <div class="relative aspect-[16/10] bg-black overflow-hidden">
+            <img src="${cover}" alt="${esc(pl.name)}" class="w-full h-full ${pl.coverImage ? 'object-cover' : 'object-contain p-5'} group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/92 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
+              <div>
+                <h3 class="text-lg leading-tight">${renderEditable(pl.name, 'playlist', pl.id, 'name', 'album-title-font')}</h3>
+                <p class="text-xs font-tech text-gray-300 mt-0.5">${count} ${count === 1 ? 'faixa' : 'faixas'}</p>
+              </div>
+              <span class="w-8 h-8 rounded-full border border-neon bg-black/70 text-neon flex items-center justify-center group-hover:bg-neon group-hover:text-black transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedArtistBanner(artist) {
+      const genres = (artist.genres || ['Hardtechno']).slice(0, 4);
+      const avatar = artist.avatarImage || LOGO_SRC;
+      return `
+        <article class="ug-card rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-5 bg-black relative min-h-[220px] cursor-pointer" onclick="navigate('perfil','${artist.id}')">
+            <img src="${avatar}" alt="${esc(artist.name)}" class="w-full h-full ${artist.avatarImage ? 'object-cover' : 'object-contain p-8'}" />
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/60 via-transparent to-transparent"></div>
+          </div>
+          <div class="md:col-span-7 p-6 flex flex-col justify-center gap-3">
+            <div>
+              <h3 class="text-2xl sm:text-3xl cursor-pointer" onclick="navigate('perfil','${artist.id}')">
+                ${renderEditable(artist.name, 'artist', artist.id, 'name', 'metallic-title')}
+              </h3>
+              <p class="text-xs text-gray-400 flex items-center gap-1.5 mt-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-neon"></i>
+                <span>${esc(artist.location || 'Belo Horizonte, Brasil')}</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${genres.map(g => `<span class="px-3 py-1 rounded-full border border-neon/50 bg-neon/5 text-xs font-tech text-gray-200">${esc(g)}</span>`).join('')}
+            </div>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3">${esc(artist.bio || '')}</p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              ${artist.instagramUrl ? `<a href="${esc(artist.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-neon/45 bg-black/60 text-xs text-gray-100 hover:border-neon inline-flex items-center gap-1.5"><i data-lucide="instagram" class="w-3.5 h-3.5 text-neon"></i>Instagram</a>` : ''}
+              ${artist.soundcloudUrl ? `<a href="${esc(artist.soundcloudUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-neon/45 bg-black/60 text-xs text-gray-100 hover:border-neon inline-flex items-center gap-1.5"><i data-lucide="cloud" class="w-3.5 h-3.5 text-neon"></i>SoundCloud</a>` : ''}
+              <button type="button" onclick="navigate('perfil','${artist.id}')" class="px-4 py-1.5 rounded-full btn-neon-solid text-xs font-tech uppercase tracking-wider">Ver Perfil</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEventRow(ev) {
+      const parts = (ev.dateLabel || '-- MÊS').split(' ');
+      return `
+        <article class="ug-card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 text-center pr-4 border-r border-neon/45">
+              <div class="text-2xl font-display font-bold text-white leading-none">${esc(parts[0] || '--')}</div>
+              <div class="text-xs font-tech uppercase tracking-widest text-neon mt-1">${esc(parts[1] || '')}</div>
+            </div>
+            <div>
+              <h3 class="metallic-title text-lg">${esc(ev.title)}</h3>
+              <p class="text-xs text-gray-400 mt-0.5">${esc(ev.location || 'Belo Horizonte - MG')} ${ev.lineup ? '• ' + esc(ev.lineup) : ''}</p>
+            </div>
+          </div>
+          ${ev.ticketUrl
+            ? `<a href="${esc(ev.ticketUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider inline-flex items-center gap-1.5"><span>Saiba Mais</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>`
+            : `<span class="px-3.5 py-1.5 rounded-full border border-neon/40 text-xs font-tech uppercase text-neon">Confirmado</span>`
+          }
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE RENDERERS (8 Complete Pages Matching the 4 Reference Screens)
+    // =========================================================================
+    function renderCurrentPage() {
+      const container = document.getElementById('pageContainer');
+      if (!container) return;
+      if (currentRoute === 'inicio') container.innerHTML = renderHomePage();
+      else if (currentRoute === 'explorar') container.innerHTML = renderExplorePage();
+      else if (currentRoute === 'artistas') container.innerHTML = renderArtistsPage();
+      else if (currentRoute === 'perfil') container.innerHTML = renderArtistProfilePage();
+      else if (currentRoute === 'playlists') container.innerHTML = renderPlaylistsPage();
+      else if (currentRoute === 'eventos') container.innerHTML = renderEventsPage();
+      else if (currentRoute === 'sobre') container.innerHTML = renderAboutPage();
+      else if (currentRoute === 'contato') container.innerHTML = renderContactPage();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderHomePage() {
+      const tracks = getPublished(state.tracks);
+      const playlists = getPublished(state.playlists);
+      const artists = getPublished(state.artists);
+      const events = getPublished(state.events);
+      const slide = state.heroSlides[heroSlideIndex] || state.heroSlides[0];
+
+      const heroBg = slide.bannerImage
+        ? `style="background-image: linear-gradient(90deg, rgba(5,6,6,0.92) 0%, rgba(5,6,6,0.65) 55%, rgba(5,6,6,0.85) 100%), url('${slide.bannerImage}'); background-size: cover; background-position: center;"`
+        : '';
+
+      // Build 4-column Highlights Grid (Real tracks + Empty slots up to 4)
+      const trackGridItems = [];
+      tracks.slice(0, 8).forEach(t => trackGridItems.push(renderTrackCard(t, false)));
+      for (let i = tracks.length + 1; i <= 4; i++) trackGridItems.push(renderEmptyTrackSlot(i));
+
+      // Build 3-column Playlists Grid (Real playlists + Empty slots up to 3)
+      const plGridItems = [];
+      playlists.slice(0, 6).forEach(p => plGridItems.push(renderPlaylistCard(p)));
+      for (let i = playlists.length + 1; i <= 3; i++) plGridItems.push(renderEmptyPlaylistSlot(i));
+
+      return `
+        <div class="space-y-8">
+          <!-- HERO CAROUSEL (Matches e70a85a5.png exactly) -->
+          <section class="relative rounded-2xl overflow-hidden border border-white/10 hero-industrial-bg px-6 sm:px-12 py-10 sm:py-14" ${heroBg}>
+            <div class="relative z-10 max-w-xl">
+              <h1 class="leading-[0.95] text-center sm:text-left">
+                <span class="block text-4xl sm:text-6xl">${renderEditable(slide.titleTop, 'hero', slide.id, 'titleTop', 'metallic-hero')}</span>
+                <span class="inline-flex items-center justify-center sm:justify-start gap-3 mt-1">
+                  <svg class="w-7 h-3 text-silver/80" viewBox="0 0 36 12"><polygon points="0,6 36,2 30,6 36,10" fill="currentColor"/></svg>
+                  <span class="text-4xl sm:text-6xl">${renderEditable(slide.titleBottom, 'hero', slide.id, 'titleBottom', 'metallic-hero')}</span>
+                  <svg class="w-7 h-3 text-silver/80" viewBox="0 0 36 12"><polygon points="36,6 0,2 6,6 0,10" fill="currentColor"/></svg>
+                </span>
+              </h1>
+              <p class="font-tech text-xs sm:text-sm tracking-[0.30em] text-gray-300 uppercase mt-3 mb-7 text-center sm:text-left">
+                ${renderEditable(slide.subtitle, 'hero', slide.id, 'subtitle', '')}
+              </p>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <button type="button" onclick="playFirstAvailableOrCreate()" class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full btn-neon-outline font-tech font-bold text-sm tracking-[0.18em] uppercase">
+                  <i data-lucide="play" class="w-4 h-4 text-neon fill-current"></i>
+                  <span>${esc(slide.ctaLabel || 'OUVIR AGORA')}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Carousel Left / Right Arrows -->
+            <button type="button" onclick="stepHeroSlide(-1)" class="absolute left-3 bottom-5 sm:bottom-6 w-8 h-8 rounded-full bg-black/70 border border-white/20 hover:border-neon text-gray-300 hover:text-neon flex items-center justify-center" title="Slide Anterior">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="stepHeroSlide(1)" class="absolute right-3 bottom-5 sm:bottom-6 w-8 h-8 rounded-full bg-black/70 border border-white/20 hover:border-neon text-gray-300 hover:text-neon flex items-center justify-center" title="Próximo Slide">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Carousel Dots -->
+            <div class="flex items-center justify-center gap-2 mt-7">
+              ${state.heroSlides.map((_, idx) => `
+                <button type="button" onclick="setHeroSlide(${idx})" class="w-2.5 h-2.5 rounded-full transition-all ${idx === heroSlideIndex ? 'bg-neon shadow-[0_0_8px_#00FF41]' : 'bg-gray-600 hover:bg-gray-400'}" aria-label="Slide ${idx+1}"></button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- DESTAQUES DA SEMANA (4-Column Grid) -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="section-heading text-xl sm:text-2xl text-white">Destaques da Semana</h2>
+              <button type="button" onclick="navigate('explorar')" class="text-xs font-tech uppercase tracking-wider text-neon hover:underline inline-flex items-center gap-1">
+                <span>Ver Todos</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+              ${trackGridItems.join('')}
+            </div>
+          </section>
+
+          <!-- PLAYLISTS (3-Column Grid) -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="section-heading text-xl sm:text-2xl text-white">Playlists</h2>
+              <button type="button" onclick="navigate('playlists')" class="text-xs font-tech uppercase tracking-wider text-neon hover:underline inline-flex items-center gap-1">
+                <span>Ver Todos</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${plGridItems.join('')}
+            </div>
+          </section>
+
+          <!-- ARTISTAS (Split Featured Banner) -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="section-heading text-xl sm:text-2xl text-white">Artistas</h2>
+              <button type="button" onclick="navigate('artistas')" class="text-xs font-tech uppercase tracking-wider text-neon hover:underline inline-flex items-center gap-1">
+                <span>Ver Todos</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            ${artists.length > 0 ? renderFeaturedArtistBanner(artists[0]) : renderEmptyArtistSplitSlot()}
+          </section>
+
+          <!-- PRÓXIMOS EVENTOS -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="section-heading text-xl sm:text-2xl text-white">Próximos Eventos</h2>
+              <button type="button" onclick="navigate('eventos')" class="text-xs font-tech uppercase tracking-wider text-neon hover:underline inline-flex items-center gap-1">
+                <span>Ver Todos</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="space-y-3">
+              ${events.length > 0 ? events.slice(0, 4).map(renderEventRow).join('') : renderEmptyEventSlot()}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderExplorePage() {
+      const genres = ['Todos', 'Hard Techno', 'Industrial Techno', 'Hardgroove', 'Dark Techno', 'Acid Techno'];
+      const tracks = getPublished(state.tracks).filter(t => {
+        const okG = exploreGenre === 'Todos' || (t.genre || '').toLowerCase() === exploreGenre.toLowerCase();
+        const okS = !searchQuery || (t.title || '').toLowerCase().includes(searchQuery) || (t.artistName || '').toLowerCase().includes(searchQuery);
+        return okG && okS;
+      });
+      const cards = tracks.map(t => renderTrackCard(t, true));
+      if (cards.length === 0) for (let i = 1; i <= 4; i++) cards.push(renderEmptyTrackSlot(i));
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="section-heading text-2xl text-white">Explorar Faixas &amp; Sets</h1>
+            <button type="button" onclick="openAdminGate('track')" class="px-4 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider">+ Enviar Faixa / Capa</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${genres.map(g => `
+              <button type="button" onclick="exploreGenre='${g}'; renderCurrentPage()" class="px-3.5 py-1.5 rounded-full text-xs font-tech uppercase tracking-wider border transition-colors ${exploreGenre === g ? 'bg-neon text-black border-neon font-bold' : 'bg-panel border-white/10 text-gray-300 hover:border-neon/50'}">${g}</button>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">${cards.join('')}</div>
+        </div>
+      `;
+    }
+
+    function renderArtistsPage() {
+      const artists = getPublished(state.artists);
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="section-heading text-2xl text-white">Artistas da PURGATÓRIO UNDER</h1>
+            <button type="button" onclick="openAdminGate('artist')" class="px-4 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider">+ Criar Perfil de Artista</button>
+          </div>
+          ${artists.length === 0
+            ? renderEmptyArtistSplitSlot()
+            : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${artists.map(a => `
+                <article onclick="navigate('perfil','${a.id}')" class="ug-card rounded-xl overflow-hidden cursor-pointer group">
+                  <div class="aspect-square bg-black relative overflow-hidden">
+                    <img src="${a.avatarImage || LOGO_SRC}" alt="${esc(a.name)}" class="w-full h-full ${a.avatarImage ? 'object-cover' : 'object-contain p-8'} group-hover:scale-105 transition-transform duration-300" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/92 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3.5 left-4 right-4">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="text-2xl">${renderEditable(a.name, 'artist', a.id, 'name', 'metallic-title')}</h3>
+                        <i data-lucide="badge-check" class="w-4 h-4 text-neon fill-neon/20"></i>
+                      </div>
+                      <p class="album-artist-font text-[11px] text-gray-300">${esc(a.location || 'Belo Horizonte, MG')}</p>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderArtistProfilePage() {
+      const artist = state.artists.find(a => a.id === selectedArtistId);
+      if (!artist) return renderEmptyArtistSplitSlot();
+
+      const artistTracks = getPublished(state.tracks).filter(t => t.artistId === artist.id);
+      const isFollowed = state.followedArtists.includes(artist.id);
+      const totalPlays = artistTracks.reduce((sum, t) => sum + (t.plays || 0), 0);
+      const bannerBg = artist.bannerImage
+        ? `style="background-image: linear-gradient(180deg, rgba(5,6,6,0.45) 0%, rgba(5,6,6,0.96) 100%), url('${artist.bannerImage}'); background-size: cover; background-position: center;"`
+        : '';
+
+      const gridSlots = artistTracks.map(t => renderTrackCard(t, true));
+      for (let i = artistTracks.length + 1; i <= 4; i++) gridSlots.push(renderEmptyTrackSlot(i));
+
+      return `
+        <div class="space-y-6">
+          <button type="button" onclick="navigate('artistas')" class="inline-flex items-center gap-1.5 text-xs font-tech uppercase tracking-wider text-gray-400 hover:text-neon">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Voltar para Artistas</span>
+          </button>
+
+          <!-- Artist Hero (Matches 0a6bad13, b77e797c, b85b3cce) -->
+          <section class="rounded-2xl overflow-hidden border border-white/10 hero-industrial-bg p-5 sm:p-8" ${bannerBg}>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-xl overflow-hidden border border-neon/50 bg-black flex-shrink-0 shadow-[0_0_26px_rgba(0,255,65,0.18)]">
+                <img src="${artist.avatarImage || LOGO_SRC}" alt="${esc(artist.name)}" class="w-full h-full ${artist.avatarImage ? 'object-cover' : 'object-contain p-5'}" />
+              </div>
+              <div class="flex-1 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 class="text-4xl sm:text-5xl leading-none">${renderEditable(artist.name, 'artist', artist.id, 'name', 'metallic-title')}</h1>
+                  <i data-lucide="badge-check" class="w-6 h-6 text-neon fill-neon/20"></i>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-300 flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-neon"></i><span>${esc(artist.location || 'Belo Horizonte, Brasil')}</span>
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  ${(artist.genres || ['Hardtechno']).map(g => `<span class="px-3 py-1 rounded-full border border-neon/50 bg-black/60 text-xs font-tech text-gray-200">${esc(g)}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-4 text-xs text-gray-300 font-tech">
+                  <span><strong class="text-white">${artistTracks.length}</strong> Faixas</span>
+                  <span><strong class="text-white">${totalPlays}</strong> Reproduções</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button type="button" onclick="toggleFollowArtist('${artist.id}')" class="px-5 py-2 rounded-full ${isFollowed ? 'btn-neon-outline' : 'btn-neon-solid'} text-xs font-tech uppercase tracking-wider inline-flex items-center gap-1.5">
+                    <i data-lucide="${isFollowed ? 'user-check' : 'user-plus'}" class="w-3.5 h-3.5"></i><span>${isFollowed ? 'Seguindo' : 'Seguir'}</span>
+                  </button>
+                  <button type="button" onclick="${artistTracks[0] ? `playTrackById('${artistTracks[0].id}')` : `openAdminGate('track')`}" class="px-5 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider inline-flex items-center gap-1.5">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i><span>Ouvir Agora</span>
+                  </button>
+                  ${artist.instagramUrl ? `<a href="${esc(artist.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-white/20 bg-black/60 hover:border-neon text-xs text-white inline-flex items-center gap-1.5"><i data-lucide="instagram" class="w-3.5 h-3.5 text-neon"></i>Instagram</a>` : ''}
+                  ${artist.soundcloudUrl ? `<a href="${esc(artist.soundcloudUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-white/20 bg-black/60 hover:border-neon text-xs text-white inline-flex items-center gap-1.5"><i data-lucide="cloud" class="w-3.5 h-3.5 text-neon"></i>SoundCloud</a>` : ''}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sobre o Artista + Stats -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 ug-card rounded-xl p-6 space-y-3">
+              <h2 class="section-heading text-xl text-white">Sobre o Artista</h2>
+              <p class="text-sm text-gray-300 leading-relaxed whitespace-pre-line">${esc(artist.bio || 'Biografia pronta para preenchimento no painel ADM.')}</p>
+            </div>
+            <div class="lg:col-span-4 ug-card rounded-xl p-6 space-y-3.5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5"><span class="text-xs text-gray-400">Faixas Lançadas</span><span class="font-display text-2xl text-neon">${artistTracks.length}</span></div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5"><span class="text-xs text-gray-400">Reproduções</span><span class="font-display text-2xl text-white">${totalPlays}</span></div>
+              <div class="flex items-center justify-between"><span class="text-xs text-gray-400">Status</span><span class="text-xs font-tech uppercase text-neon">Oficial PURGATÓRIO</span></div>
+            </div>
+          </div>
+
+          <!-- Tabs + Grid/List View Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-2">
+            <div class="flex items-center gap-6 text-xs font-tech uppercase tracking-widest">
+              ${['faixas', 'playlists', 'eventos'].map(tab => `
+                <button type="button" onclick="selectedArtistTab='${tab}'; renderCurrentPage()" class="pb-2 border-b-2 transition-colors ${selectedArtistTab === tab ? 'border-neon text-neon font-bold' : 'border-transparent text-gray-400 hover:text-white'}">${tab}</button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button type="button" onclick="artistTrackLayout='grid'; renderCurrentPage()" class="p-1.5 rounded ${artistTrackLayout === 'grid' ? 'bg-neon/20 text-neon' : 'text-gray-400 hover:text-white'}" title="Grade de Capas"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
+              <button type="button" onclick="artistTrackLayout='list'; renderCurrentPage()" class="p-1.5 rounded ${artistTrackLayout === 'list' ? 'bg-neon/20 text-neon' : 'text-gray-400 hover:text-white'}" title="Lista de Faixas"><i data-lucide="list" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          ${selectedArtistTab === 'faixas' ? (
+            artistTrackLayout === 'grid'
+              ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">${gridSlots.join('')}</div>`
+              : `<div class="space-y-2.5">${artistTracks.length ? artistTracks.map(t => `
+                  <div class="ug-card rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <img src="${t.coverImage || LOGO_SRC}" alt="${esc(t.title)}" class="w-12 h-12 rounded-lg object-cover bg-black border border-white/10" />
+                      <div class="min-w-0">
+                        <div class="album-title-font text-base truncate">${esc(t.title)}</div>
+                        <div class="album-artist-font text-[11px]">${esc(artist.name)}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="text-xs font-tech text-gray-400">${esc(t.duration || 'SET')}</span>
+                      <button type="button" onclick="playTrackById('${t.id}')" class="w-9 h-9 rounded-full border border-neon bg-neon/10 hover:bg-neon hover:text-black text-neon flex items-center justify-center">
+                        <i data-lucide="${currentTrackId === t.id && isPlaying ? 'pause' : 'play'}" class="w-4 h-4 fill-current"></i>
+                      </button>
+                    </div>
+                  </div>
+                `).join('') : renderEmptyTrackSlot(1)}</div>`
+          ) : ''}
+
+          ${selectedArtistTab === 'playlists' ? `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${renderEmptyPlaylistSlot(1)}</div>` : ''}
+          ${selectedArtistTab === 'eventos' ? renderEmptyEventSlot() : ''}
+        </div>
+      `;
+    }
+
+    function renderPlaylistsPage() {
+      const playlists = getPublished(state.playlists);
+      const items = playlists.map(renderPlaylistCard);
+      for (let i = playlists.length + 1; i <= 3; i++) items.push(renderEmptyPlaylistSlot(i));
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="section-heading text-2xl text-white">Playlists Underground</h1>
+            <button type="button" onclick="openAdminGate('playlist')" class="px-4 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider">+ Criar Playlist</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${items.join('')}</div>
+        </div>
+      `;
+    }
+
+    function renderEventsPage() {
+      const events = getPublished(state.events);
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="section-heading text-2xl text-white">Próximos Eventos</h1>
+            <button type="button" onclick="openAdminGate('event')" class="px-4 py-2 rounded-full btn-neon-outline text-xs font-tech uppercase tracking-wider">+ Cadastrar Evento</button>
+          </div>
+          <div class="space-y-3">${events.length ? events.map(renderEventRow).join('') : renderEmptyEventSlot()}</div>
+        </div>
+      `;
+    }
+
+    function renderAboutPage() {
+      return `
+        <div class="max-w-4xl space-y-6">
+          <h1 class="section-heading text-2xl text-white">Sobre a PURGATÓRIO UNDER</h1>
+          <div class="ug-card rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <img src="${LOGO_SRC}" alt="PURGATÓRIO UNDER" class="w-28 h-auto object-contain" />
+              <div>
+                <h2 class="metallic-title text-2xl">${esc(state.about.headline)}</h2>
+                <p class="text-xs font-tech uppercase tracking-widest text-neon mt-1">${esc(state.about.city)}</p>
+              </div>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">${esc(state.about.description)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      return `
+        <div class="max-w-3xl space-y-6">
+          <h1 class="section-heading text-2xl text-white">Contato Oficial</h1>
+          <div class="ug-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <a href="mailto:purgatoriounder@gmail.com" class="p-4 rounded-xl bg-black/60 border border-white/10 hover:border-neon flex items-center gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-neon"></i>
+              <div><div class="text-[11px] font-tech uppercase text-gray-400">E-mail Oficial &amp; Bookings</div><div class="text-sm font-semibold text-white">purgatoriounder@gmail.com</div></div>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // UNDERGROUND COVER STUDIO (CANVAS 2D — UNIFIES ALL ALBUM COVERS + FONT!)
+    // =========================================================================
+    function handleCoverFilePicked(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          coverPreviewRawImage = img;
+          renderUndergroundCoverPreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderUndergroundCoverPreview() {
+      const canvas = document.getElementById('coverStudioCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 600, H = 450;
+      canvas.width = W;
+      canvas.height = H;
+
+      const grade = (document.getElementById('coverGradeSelect') || {}).value || 'obsidian';
+      const stampText = (document.getElementById('coverStampToggle') || {}).checked;
+      const titleText = ((document.getElementById('trkTitle') || {}).value || 'PURGATÓRIO UNDER').toUpperCase();
+      const artistText = ((document.getElementById('trkArtistName') || {}).value || 'UNDERGROUND SET').toUpperCase();
+
+      // Base background
+      ctx.fillStyle = '#060807';
+      ctx.fillRect(0, 0, W, H);
+
+      // Draw uploaded image cover-fit with underground color grading
+      if (coverPreviewRawImage) {
+        const iw = coverPreviewRawImage.width, ih = coverPreviewRawImage.height;
+        const scale = Math.max(W / iw, H / ih);
+        const dw = iw * scale, dh = ih * scale;
+        const dx = (W - dw) / 2, dy = (H - dh) / 2;
+
+        ctx.save();
+        if (grade === 'bw') ctx.filter = 'grayscale(100%) contrast(135%) brightness(85%)';
+        else if (grade === 'toxic') ctx.filter = 'grayscale(100%) contrast(140%) brightness(82%)';
+        else if (grade === 'inferno') ctx.filter = 'grayscale(90%) contrast(145%) brightness(80%)';
+        else if (grade === 'obsidian') ctx.filter = 'contrast(120%) brightness(88%) saturate(85%)';
+        ctx.drawImage(coverPreviewRawImage, dx, dy, dw, dh);
+        ctx.restore();
+
+        // Color Atmosphere Tint matching the 4 reference screenshots
+        if (grade === 'toxic') {
+          ctx.save();
+          ctx.globalCompositeOperation = 'color';
+          ctx.fillStyle = 'rgba(0, 255, 65, 0.55)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        } else if (grade === 'inferno') {
+          ctx.save();
+          ctx.globalCompositeOperation = 'color';
+          ctx.fillStyle = 'rgba(220, 20, 25, 0.60)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+      }
+
+      // Dark Underground Vignette
+      const vig = ctx.createLinearGradient(0, 0, 0, H);
+      vig.addColorStop(0, 'rgba(0,0,0,0.22)');
+      vig.addColorStop(0.55, 'rgba(0,0,0,0.18)');
+      vig.addColorStop(1, 'rgba(5,6,6,0.92)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+
+      // Stamp exact Underground Metallic Typography directly on Cover if toggled
+      if (stampText) {
+        ctx.save();
+        ctx.textAlign = 'left';
+        ctx.shadowColor = 'rgba(0,0,0,0.95)';
+        ctx.shadowBlur = 14;
+        const grad = ctx.createLinearGradient(0, H - 96, 0, H - 46);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.55, '#dcdede');
+        grad.addColorStop(1, '#8c9694');
+        ctx.fillStyle = grad;
+        ctx.font = '700 44px "Barlow Condensed", "Oswald", sans-serif';
+        ctx.fillText(titleText.slice(0, 26), 28, H - 54);
+
+        ctx.fillStyle = '#00FF41';
+        ctx.font = '600 20px "Rajdhani", sans-serif';
+        ctx.fillText(artistText.slice(0, 32), 28, H - 24);
+        ctx.restore();
+      }
+
+      processedCoverDataUrl = canvas.toDataURL('image/webp', 0.88);
+    }
+
+    // =========================================================================
+    // ADM OTP AUTH (Strictly purgatoriounder@gmail.com)
+    // =========================================================================
+    function openAdminGate(targetTab) {
+      pendingAdminTab = targetTab || 'track';
+      if (isAdmin) { openAdminModal(pendingAdminTab); return; }
+      resetOtpSteps();
+      document.getElementById('admLoginModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeAdmLoginModal() { document.getElementById('admLoginModal').classList.add('hidden'); }
+    function resetOtpSteps() {
+      document.getElementById('otpStep1').classList.remove('hidden');
+      document.getElementById('otpStep2').classList.add('hidden');
+      document.getElementById('admOtpInput').value = '';
+    }
+    function requestAdminOtp() {
+      const email = normalizeEmail(document.getElementById('admEmailInput').value);
+      if (email !== OWNER_EMAIL) { showToast('Acesso negado: somente purgatoriounder@gmail.com.'); return; }
+      generatedDemoOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('otpPreviewHint').textContent = 'Código OTP (no servidor VPS chega por e-mail): ' + generatedDemoOtp;
+      document.getElementById('otpStep1').classList.add('hidden');
+      document.getElementById('otpStep2').classList.remove('hidden');
+      showToast('Código OTP gerado para purgatoriounder@gmail.com');
+    }
+    function verifyAdminOtp() {
+      if (document.getElementById('admOtpInput').value.trim() !== generatedDemoOtp) {
+        showToast('Código incorreto.'); return;
+      }
+      isAdmin = true;
+      closeAdmLoginModal();
+      document.getElementById('adminActiveBanner').classList.remove('hidden');
+      document.getElementById('sidebarAdmLabel').textContent = 'ADM ATIVO';
+      document.getElementById('sidebarAdmDot').className = 'w-2 h-2 rounded-full bg-neon shadow-[0_0_8px_#00FF41]';
+      document.getElementById('topAdmText').textContent = 'ADM ON';
+      document.getElementById('topAdmBtn').classList.add('border-neon', 'text-neon');
+      showToast('PURGATÓRIO ADMIN v3.0 ativado!');
+      renderCurrentPage();
+      openAdminModal(pendingAdminTab);
+    }
+    function logoutAdmin() {
+      isAdmin = false;
+      closeAdminModal();
+      document.getElementById('adminActiveBanner').classList.add('hidden');
+      document.getElementById('sidebarAdmLabel').textContent = 'Aba ADM';
+      document.getElementById('sidebarAdmDot').className = 'w-1.5 h-1.5 rounded-full bg-gray-600';
+      document.getElementById('topAdmText').textContent = 'ADM';
+      document.getElementById('topAdmBtn').classList.remove('border-neon', 'text-neon');
+      renderCurrentPage();
+      showToast('Sessão ADM encerrada.');
+    }
+
+    // =========================================================================
+    // ADMIN STUDIO FORMS
+    // =========================================================================
+    function openAdminModal(tab, ctx) {
+      if (!isAdmin) { openAdminGate(tab); return; }
+      activeAdminTab = tab || 'track';
+      inlineContext = ctx || null;
+      coverPreviewRawImage = null;
+      processedCoverDataUrl = '';
+      document.getElementById('adminStudioModal').classList.remove('hidden');
+      switchAdminTab(activeAdminTab);
+    }
+    function closeAdminModal() { document.getElementById('adminStudioModal').classList.add('hidden'); }
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      document.querySelectorAll('.adm-tab').forEach(b => {
+        const on = b.getAttribute('data-admtab') === tab;
+        b.className = on
+          ? 'adm-tab px-3 py-1.5 rounded-md whitespace-nowrap bg-neon/15 text-neon border border-neon/40 font-bold'
+          : 'adm-tab px-3 py-1.5 rounded-md whitespace-nowrap text-gray-400 hover:text-white';
+      });
+      renderAdminStudioBody();
+    }
+
+    function kbField(id, label, placeholder, value, designFont, onInputExtra) {
+      return `
+        <div>
+          <label class="block text-xs font-tech uppercase tracking-wider text-gray-400 mb-1">${label}</label>
+          <div class="relative flex items-center">
+            <input id="${id}" type="text" inputmode="text" value="${esc(value || '')}" placeholder="${esc(placeholder)}" ${onInputExtra ? `oninput="${onInputExtra}"` : ''} class="w-full bg-obsidian border border-white/15 focus:border-neon rounded-lg px-3.5 py-2.5 pr-11 text-sm ${designFont ? 'design-font-input text-base' : 'text-white'} focus:outline-none" />
+            <button type="button" onclick="focusWithKeyboard('${id}')" class="absolute right-2 p-1.5 rounded bg-white/5 hover:bg-neon/20 text-gray-400 hover:text-neon" title="Abrir Teclado">
+              <i data-lucide="keyboard" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminStudioBody() {
+      const body = document.getElementById('adminStudioBody');
+      if (!body) return;
+
+      if (activeAdminTab === 'inline' && inlineContext) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            ${kbField('inlineEditInput', 'Editar na Fonte Underground do Design', 'Digite aqui...', inlineContext.currentVal, true)}
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg bg-white/5 text-xs text-gray-300">Cancelar</button>
+              <button type="button" onclick="saveInlineEdit()" class="px-5 py-2 rounded-lg btn-neon-solid text-xs font-tech uppercase tracking-wider">Salvar</button>
+            </div>
+          </div>
+        `;
+      } else if (activeAdminTab === 'track') {
+        const artistOpts = state.artists.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
+        body.innerHTML = `
+          <form onsubmit="handleSaveTrack(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${kbField('trkTitle', 'Nome da Faixa / Set (Fonte da Capa)', 'Ex: RITUAL DE CAOS', '', true, 'renderUndergroundCoverPreview()')}
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-gray-400 mb-1">Artista Vinculado</label>
+                <select id="trkArtistId" class="w-full bg-obsidian border border-white/15 focus:border-neon rounded-lg px-3.5 py-2.5 text-sm text-white">
+                  <option value="">-- Digitar artista avulso --</option>
+                  ${artistOpts}
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${kbField('trkArtistName', 'Nome do Artista', 'Ex: APOTHEOTIC', '', true, 'renderUndergroundCoverPreview()')}
+              ${kbField('trkGenre', 'Vertente', 'Hard Techno', 'Hard Techno', false)}
+              ${kbField('trkDuration', 'Duração', 'Ex: 06:32', '', false)}
+            </div>
+
+            <!-- Underground Cover Studio (Canvas 2D Live Preview!) -->
+            <div class="p-4 rounded-xl bg-obsidian border border-neon/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-tech uppercase tracking-widest text-neon">Estúdio de Capas Underground (Padroniza Todas as Capas)</span>
+                <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                  <input id="coverStampToggle" type="checkbox" checked onchange="renderUndergroundCoverPreview()" class="accent-[#00FF41]" />
+                  <span>Gravar Título na Fonte do Design</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-6 space-y-2.5">
+                  <input id="trkCoverFile" type="file" accept="image/*" onchange="handleCoverFilePicked(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-neon/15 file:text-neon file:font-semibold bg-panel border border-white/10 rounded-lg p-1.5" />
+                  <select id="coverGradeSelect" onchange="renderUndergroundCoverPreview()" class="w-full bg-panel border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                    <option value="obsidian">Filtro: Obsidiana Underground (Contraste Sombrio)</option>
+                    <option value="toxic">Filtro: Fumaça Verde Neon (Estilo Purgatório)</option>
+                    <option value="bw">Filtro: Industrial Preto &amp; Branco</option>
+                    <option value="inferno">Filtro: Inferno Vermelho Dark</option>
+                    <option value="original">Filtro: Original sem alteração</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-6">
+                  <canvas id="coverStudioCanvas" width="600" height="450" class="w-full aspect-[4/3] rounded-lg border border-white/15 bg-black"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-neon mb-1">Áudio do Celular (MP3 / WAV)</label>
+                <input id="trkAudioFile" type="file" accept="audio/*" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-neon/15 file:text-neon file:font-semibold bg-obsidian border border-white/10 rounded-lg p-1.5" />
+              </div>
+              ${kbField('trkDriveUrl', 'Ou Link do Google Drive (Toca no Site)', 'https://drive.google.com/file/d/...', '', false)}
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <select id="trkStatus" class="bg-obsidian border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                <option value="published">Publicar na Grade Agora</option>
+                <option value="draft">Salvar como Rascunho</option>
+              </select>
+              <button type="submit" class="px-6 py-2.5 rounded-lg btn-neon-solid text-xs font-tech uppercase tracking-widest">Publicar Faixa</button>
+            </div>
+          </form>
+        `;
+        setTimeout(renderUndergroundCoverPreview, 40);
+      } else if (activeAdminTab === 'artist') {
+        body.innerHTML = `
+          <form onsubmit="handleSaveArtist(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${kbField('artName', 'Nome Artístico (Fonte Metálica)', 'Ex: APOTHEOTIC', '', true)}
+              ${kbField('artLocation', 'Localização', 'Belo Horizonte, Brasil', 'Belo Horizonte, Brasil', false)}
+            </div>
+            ${kbField('artGenres', 'Vertentes (vírgula)', 'Hardtechno, Industrial, Dark Techno', 'Hardtechno, Industrial', false)}
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-gray-400 mb-1">Biografia</label>
+              <div class="relative">
+                <textarea id="artBio" rows="3" placeholder="História e identidade do DJ..." class="w-full bg-obsidian border border-white/15 focus:border-neon rounded-lg px-3.5 py-2.5 pr-11 text-sm text-white focus:outline-none"></textarea>
+                <button type="button" onclick="focusWithKeyboard('artBio')" class="absolute right-2 top-2 p-1.5 rounded bg-white/5 text-gray-400 hover:text-neon"><i data-lucide="keyboard" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-tech uppercase text-neon mb-1">Foto do Artista (Celular)</label><input id="artAvatarFile" type="file" accept="image/*" class="w-full text-xs text-gray-300 bg-obsidian border border-white/10 rounded-lg p-1.5" /></div>
+              <div><label class="block text-xs font-tech uppercase text-neon mb-1">Banner de Fundo (Celular)</label><input id="artBannerFile" type="file" accept="image/*" class="w-full text-xs text-gray-300 bg-obsidian border border-white/10 rounded-lg p-1.5" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${kbField('artIg', 'Instagram', 'https://instagram.com/...', '', false)}
+              ${kbField('artSc', 'SoundCloud', 'https://soundcloud.com/...', '', false)}
+            </div>
+            <div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-lg btn-neon-solid text-xs font-tech uppercase tracking-widest">Criar &amp; Publicar Artista</button></div>
+          </form>
+        `;
+      } else if (activeAdminTab === 'playlist') {
+        const checks = state.tracks.map(t => `<label class="flex items-center gap-2 p-2 rounded bg-obsidian border border-white/10 text-xs"><input type="checkbox" name="plTracks" value="${t.id}" class="accent-[#00FF41]" /><span class="truncate">${esc(t.title)}</span></label>`).join('');
+        body.innerHTML = `
+          <form onsubmit="handleSavePlaylist(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${kbField('plName', 'Nome da Playlist (Fonte Underground)', 'Ex: HARDTECHNO ESSENCIAL', '', true)}
+              ${kbField('plGenre', 'Vertente', 'Hard Techno', 'Hard Techno', false)}
+            </div>
+            <div><label class="block text-xs font-tech uppercase text-neon mb-1">Capa da Playlist (Celular)</label><input id="plCoverFile" type="file" accept="image/*" class="w-full text-xs text-gray-300 bg-obsidian border border-white/10 rounded-lg p-1.5" /></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto">${checks || '<p class="text-xs text-gray-500">Nenhuma faixa ainda.</p>'}</div>
+            <div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-lg btn-neon-solid text-xs font-tech uppercase tracking-widest">Publicar Playlist</button></div>
+          </form>
+        `;
+      } else if (activeAdminTab === 'event') {
+        body.innerHTML = `
+          <form onsubmit="handleSaveEvent(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${kbField('evTitle', 'Nome do Evento', 'Ex: PURGATÓRIO UNDER FEST', '', true)}
+              ${kbField('evDate', 'Data (Dia Mês)', 'Ex: 12 DEZ', '', false)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${kbField('evLoc', 'Local', 'Belo Horizonte - MG', 'Belo Horizonte - MG', false)}
+              ${kbField('evLineup', 'Lineup', 'DJs confirmados', '', false)}
+            </div>
+            ${kbField('evUrl', 'Link de Ingressos / Saiba Mais', 'https://...', '', false)}
+            <div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-lg btn-neon-solid text-xs font-tech uppercase tracking-widest">Publicar Evento</button></div>
+          </form>
+        `;
+      } else if (activeAdminTab === 'banner') {
+        const sl = state.heroSlides[heroSlideIndex] || state.heroSlides[0];
+        body.innerHTML = `
+          <form onsubmit="handleSaveBanner(event)" class="space-y-4">
+            <p class="text-xs text-gray-400">Editando Slide #${heroSlideIndex + 1} do Carrossel Principal:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${kbField('heroTopInp', 'Linha Superior', 'PURGATÓRIO', sl.titleTop, true)}
+              ${kbField('heroBotInp', 'Linha Inferior (entre setas)', 'UNDER', sl.titleBottom, true)}
+            </div>
+            ${kbField('heroSubInp', 'Subtítulo', 'MÚSICA ELETRÔNICA INDEPENDENTE', sl.subtitle, false)}
+            <div><label class="block text-xs font-tech uppercase text-neon mb-1">Foto de Fundo do Banner (Celular)</label><input id="heroBannerFile" type="file" accept="image/*" class="w-full text-xs text-gray-300 bg-obsidian border border-white/10 rounded-lg p-1.5" /></div>
+            <div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-lg btn-neon-solid text-xs font-tech uppercase tracking-widest">Atualizar Slide</button></div>
+          </form>
+        `;
+      } else if (activeAdminTab === 'dashboard') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10"><div class="text-2xl font-display text-neon">${state.tracks.length}</div><div class="text-[11px] font-tech uppercase text-gray-400">Faixas</div></div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10"><div class="text-2xl font-display text-neon">${state.artists.length}</div><div class="text-[11px] font-tech uppercase text-gray-400">Artistas</div></div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10"><div class="text-2xl font-display text-neon">${state.playlists.length}</div><div class="text-[11px] font-tech uppercase text-gray-400">Playlists</div></div>
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10"><div class="text-2xl font-display text-neon">${state.events.length}</div><div class="text-[11px] font-tech uppercase text-gray-400">Eventos</div></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackupJson()" class="px-4 py-2 rounded-lg bg-white/5 border border-white/15 hover:border-neon text-xs">Exportar Backup JSON</button>
+              <label class="px-4 py-2 rounded-lg bg-white/5 border border-white/15 hover:border-neon text-xs cursor-pointer">Importar Backup JSON<input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" /></label>
+              <button type="button" onclick="clearAllFolders()" class="px-4 py-2 rounded-lg bg-red-500/15 border border-red-500/40 text-xs text-red-400 hover:bg-red-500 hover:text-white">Esvaziar Grades</button>
+            </div>
+          </div>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise(res => {
+        if (!file) return res('');
+        const r = new FileReader();
+        r.onload = () => res(r.result || '');
+        r.onerror = () => res('');
+        r.readAsDataURL(file);
+      });
+    }
+
+    function saveInlineEdit() {
+      if (!inlineContext) return;
+      const val = document.getElementById('inlineEditInput').value.trim();
+      if (!val) return;
+      const { entityType, entityId, field } = inlineContext;
+      if (entityType === 'hero') state.heroSlides[heroSlideIndex][field] = val;
+      else if (entityType === 'artist') { const a = state.artists.find(x => x.id === entityId); if (a) a[field] = val; }
+      else if (entityType === 'track') { const t = state.tracks.find(x => x.id === entityId); if (t) t[field] = val; }
+      else if (entityType === 'playlist') { const p = state.playlists.find(x => x.id === entityId); if (p) p[field] = val; }
+      saveState(); closeAdminModal(); renderCurrentPage(); updatePlayerMeta();
+      showToast('Texto atualizado na fonte underground!');
+    }
+
+    async function handleSaveTrack(e) {
+      e.preventDefault();
+      const title = document.getElementById('trkTitle').value.trim();
+      if (!title) { showToast('Informe o nome da faixa.'); return; }
+      const artistId = document.getElementById('trkArtistId').value;
+      const found = state.artists.find(a => a.id === artistId);
+      const artistName = found ? found.name : (document.getElementById('trkArtistName').value.trim() || 'PURGATÓRIO UNDER');
+      const audioFile = document.getElementById('trkAudioFile').files[0];
+      const driveUrl = document.getElementById('trkDriveUrl').value.trim();
+      const driveFileId = extractDriveFileId(driveUrl);
+
+      renderUndergroundCoverPreview();
+      state.tracks.unshift({
+        id: uid('trk'),
+        title,
+        artistId,
+        artistName,
+        genre: document.getElementById('trkGenre').value.trim() || 'Hard Techno',
+        duration: document.getElementById('trkDuration').value.trim() || 'SET',
+        audioDataUrl: audioFile ? URL.createObjectURL(audioFile) : '',
+        driveUrl,
+        driveFileId,
+        audioUrl: driveFileId ? '' : driveUrl,
+        coverImage: processedCoverDataUrl || '',
+        plays: 0,
+        status: document.getElementById('trkStatus').value
+      });
+      saveState(); closeAdminModal(); renderCurrentPage();
+      showToast('Faixa "' + title + '" publicada na grade!');
+    }
+
+    async function handleSaveArtist(e) {
+      e.preventDefault();
+      const name = document.getElementById('artName').value.trim();
+      if (!name) { showToast('Informe o nome artístico.'); return; }
+      const a = {
+        id: uid('art'),
+        name,
+        location: document.getElementById('artLocation').value.trim() || 'Belo Horizonte, Brasil',
+        genres: document.getElementById('artGenres').value.split(',').map(s => s.trim()).filter(Boolean),
+        bio: document.getElementById('artBio').value.trim(),
+        avatarImage: await readFileAsDataUrl(document.getElementById('artAvatarFile').files[0]),
+        bannerImage: await readFileAsDataUrl(document.getElementById('artBannerFile').files[0]),
+        instagramUrl: document.getElementById('artIg').value.trim(),
+        soundcloudUrl: document.getElementById('artSc').value.trim(),
+        status: 'published'
+      };
+      state.artists.unshift(a);
+      saveState(); closeAdminModal(); navigate('perfil', a.id);
+      showToast('Artista "' + name + '" publicado!');
+    }
+
+    async function handleSavePlaylist(e) {
+      e.preventDefault();
+      const name = document.getElementById('plName').value.trim();
+      if (!name) return;
+      state.playlists.unshift({
+        id: uid('pl'),
+        name,
+        genre: document.getElementById('plGenre').value.trim() || 'Underground',
+        coverImage: await readFileAsDataUrl(document.getElementById('plCoverFile').files[0]),
+        trackIds: Array.from(document.querySelectorAll('input[name="plTracks"]:checked')).map(c => c.value),
+        status: 'published'
+      });
+      saveState(); closeAdminModal(); renderCurrentPage();
+      showToast('Playlist publicada!');
+    }
+
+    function handleSaveEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById('evTitle').value.trim();
+      if (!title) return;
+      state.events.unshift({
+        id: uid('ev'),
+        title,
+        dateLabel: document.getElementById('evDate').value.trim() || 'EM BREVE',
+        location: document.getElementById('evLoc').value.trim() || 'Belo Horizonte - MG',
+        lineup: document.getElementById('evLineup').value.trim(),
+        ticketUrl: document.getElementById('evUrl').value.trim(),
+        status: 'published'
+      });
+      saveState(); closeAdminModal(); renderCurrentPage();
+      showToast('Evento cadastrado!');
+    }
+
+    async function handleSaveBanner(e) {
+      e.preventDefault();
+      const sl = state.heroSlides[heroSlideIndex];
+      sl.titleTop = document.getElementById('heroTopInp').value.trim() || 'PURGATÓRIO';
+      sl.titleBottom = document.getElementById('heroBotInp').value.trim() || 'UNDER';
+      sl.subtitle = document.getElementById('heroSubInp').value.trim() || 'MÚSICA ELETRÔNICA INDEPENDENTE';
+      const f = document.getElementById('heroBannerFile').files[0];
+      if (f) sl.bannerImage = await readFileAsDataUrl(f);
+      saveState(); closeAdminModal(); renderCurrentPage();
+      showToast('Carrossel atualizado!');
+    }
+
+    function clearAllFolders() {
+      state.artists = []; state.tracks = []; state.playlists = []; state.events = [];
+      saveState(); renderAdminStudioBody(); renderCurrentPage();
+      showToast('Todas as grades foram esvaziadas.');
+    }
+    function exportBackupJson() {
+      const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(b);
+      const a = document.createElement('a'); a.href = u; a.download = 'purgatorio-under-v3-backup.json'; a.click();
+      URL.revokeObjectURL(u);
+    }
+    function importBackupJson(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { state = Object.assign(createEmptyState(), JSON.parse(r.result)); saveState(); renderAdminStudioBody(); renderCurrentPage(); showToast('Backup restaurado!'); }
+        catch { showToast('JSON inválido.'); }
+      };
+      r.readAsText(f);
+    }
+
+    // =========================================================================
+    // AUDIO PLAYER + LIVE 3-BAND DJ EQ + DUAL FFT SPECTRUM VISUALIZER
+    // =========================================================================
+    const audioEl = document.getElementById('globalAudio');
+
+    function initAudioGraph() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          audioSourceNode = audioCtx.createMediaElementSource(audioEl);
+
+          lowFilter = audioCtx.createBiquadFilter();
+          lowFilter.type = 'lowshelf'; lowFilter.frequency.value = 60;
+
+          midFilter = audioCtx.createBiquadFilter();
+          midFilter.type = 'peaking'; midFilter.frequency.value = 1000; midFilter.Q.value = 1;
+
+          highFilter = audioCtx.createBiquadFilter();
+          highFilter.type = 'highshelf'; highFilter.frequency.value = 10000;
+
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+
+          audioSourceNode.connect(lowFilter);
+          lowFilter.connect(midFilter);
+          midFilter.connect(highFilter);
+          highFilter.connect(analyser);
+          analyser.connect(audioCtx.destination);
+
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function toggleEqPanel() {
+      document.getElementById('queueDrawer').classList.add('hidden');
+      document.getElementById('eqPanel').classList.toggle('hidden');
+    }
+
+    function updateEqBand(band, val) {
+      initAudioGraph();
+      const db = Number(val);
+      if (band === 'low') { if (lowFilter) lowFilter.gain.value = db; document.getElementById('eqLowVal').textContent = (db > 0 ? '+' : '') + db + ' dB'; }
+      if (band === 'mid') { if (midFilter) midFilter.gain.value = db; document.getElementById('eqMidVal').textContent = (db > 0 ? '+' : '') + db + ' dB'; }
+      if (band === 'high') { if (highFilter) highFilter.gain.value = db; document.getElementById('eqHighVal').textContent = (db > 0 ? '+' : '') + db + ' dB'; }
+    }
+
+    function applyEqPreset(preset) {
+      const map = { flat: [0, 0, 0], hardtechno: [6, 2, 4], industrial: [8, -2, 5], warehouse: [5, 3, 2] };
+      const [l, m, h] = map[preset] || [0, 0, 0];
+      document.getElementById('eqLowSlider').value = l; updateEqBand('low', l);
+      document.getElementById('eqMidSlider').value = m; updateEqBand('mid', m);
+      document.getElementById('eqHighSlider').value = h; updateEqBand('high', h);
+      showToast('Preset EQ aplicado: ' + preset.toUpperCase());
+    }
+
+    function playFirstAvailableOrCreate() {
+      const list = getPublished(state.tracks);
+      if (!list.length) { openAdminGate('track'); return; }
+      playTrackById(list[0].id);
+    }
+
+    function playPlaylistById(plId) {
+      const pl = state.playlists.find(p => p.id === plId);
+      if (!pl || !pl.trackIds || !pl.trackIds.length) { showToast('Playlist vazia.'); return; }
+      playTrackById(pl.trackIds[0]);
+    }
+
+    function playTrackById(trackId) {
+      const track = state.tracks.find(t => t.id === trackId);
+      if (!track) return;
+      if (currentTrackId === trackId && audioEl.src) { togglePlayPause(); return; }
+      const url = resolveStreamUrl(track);
+      if (!url) { showToast('Envie um áudio do celular ou cole um link do Google Drive.'); return; }
+      currentTrackId = trackId;
+      track.plays = (track.plays || 0) + 1;
+      saveState();
+      audioEl.src = url;
+      audioEl.playbackRate = playbackSpeeds[speedIndex];
+      audioEl.load();
+      initAudioGraph();
+      audioEl.play().then(() => { isPlaying = true; updatePlayerMeta(); renderCurrentPage(); }).catch(() => {
+        isPlaying = false; updatePlayerMeta();
+        showToast('Stream carregado. Na VPS, o proxy /api/stream/drive garante transmissão direta.');
+      });
+    }
+
+    function togglePlayPause() {
+      if (!currentTrackId) { playFirstAvailableOrCreate(); return; }
+      if (audioEl.paused) audioEl.play().then(() => { isPlaying = true; updatePlayerMeta(); renderCurrentPage(); }).catch(() => {});
+      else { audioEl.pause(); isPlaying = false; updatePlayerMeta(); renderCurrentPage(); }
+    }
+
+    function playNextTrack() {
+      const list = getPublished(state.tracks);
+      if (!list.length) return;
+      if (repeatMode === 'one' && currentTrackId) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); return; }
+      const idx = isShuffle ? Math.floor(Math.random() * list.length) : (list.findIndex(t => t.id === currentTrackId) + 1) % list.length;
+      playTrackById(list[idx].id);
+    }
+
+    function playPrevTrack() {
+      const list = getPublished(state.tracks);
+      if (!list.length) return;
+      const idx = (list.findIndex(t => t.id === currentTrackId) - 1 + list.length) % list.length;
+      playTrackById(list[idx].id);
+    }
+
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      document.getElementById('shuffleBtn').classList.toggle('text-neon', isShuffle);
+      showToast(isShuffle ? 'Modo Aleatório ativado' : 'Modo Aleatório desativado');
+    }
+
+    function toggleRepeat() {
+      repeatMode = repeatMode === 'off' ? 'all' : (repeatMode === 'all' ? 'one' : 'off');
+      document.getElementById('repeatBtn').classList.toggle('text-neon', repeatMode !== 'off');
+      showToast('Repetir: ' + (repeatMode === 'off' ? 'Desligado' : (repeatMode === 'all' ? 'Todas' : 'Faixa Atual')));
+    }
+
+    function cyclePlaybackSpeed() {
+      speedIndex = (speedIndex + 1) % playbackSpeeds.length;
+      const sp = playbackSpeeds[speedIndex];
+      audioEl.playbackRate = sp;
+      document.getElementById('speedBtn').textContent = sp.toFixed(2).replace(/\.00$/, '.0') + 'x';
+    }
+
+    function setVolume(v) { audioEl.volume = Number(v); isMuted = audioEl.volume === 0; }
+    function toggleMute() { isMuted = !isMuted; audioEl.muted = isMuted; document.getElementById('volumeSlider').value = isMuted ? 0 : audioEl.volume; }
+    function formatTime(s) { if (!s || !isFinite(s)) return '00:00'; return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+
+    function updatePlayerMeta() {
+      const t = state.tracks.find(x => x.id === currentTrackId);
+      if (t) {
+        document.getElementById('playerTitle').textContent = t.title;
+        document.getElementById('playerArtist').textContent = t.artistName || 'PURGATÓRIO UNDER';
+        const c = document.getElementById('playerCover');
+        c.src = t.coverImage || LOGO_SRC;
+        c.className = t.coverImage ? 'w-full h-full object-cover' : 'w-full h-full object-contain p-1';
+        document.getElementById('expTitle').textContent = t.title;
+        document.getElementById('expArtist').textContent = t.artistName || 'PURGATÓRIO UNDER';
+        document.getElementById('expCover').src = t.coverImage || LOGO_SRC;
+      }
+      document.getElementById('playPauseBtn').innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-4 h-4 fill-current ${isPlaying ? '' : 'ml-0.5'}"></i>`;
+      if (window.lucide) lucide.createIcons();
+      renderQueueList();
+    }
+
+    function toggleQueueDrawer() {
+      document.getElementById('eqPanel').classList.add('hidden');
+      document.getElementById('queueDrawer').classList.toggle('hidden');
+      renderQueueList();
+    }
+    function renderQueueList() {
+      const el = document.getElementById('queueList'); if (!el) return;
+      const list = getPublished(state.tracks);
+      el.innerHTML = list.length ? list.map(t => `
+        <button type="button" onclick="playTrackById('${t.id}')" class="w-full flex items-center justify-between p-2 rounded-lg ${t.id === currentTrackId ? 'bg-neon/15 border border-neon/40 text-neon' : 'bg-obsidian hover:bg-white/5 text-gray-300'} text-left">
+          <span class="truncate album-title-font text-sm">${esc(t.title)}</span>
+          <span class="text-[10px] font-tech ml-2">${esc(t.duration || 'SET')}</span>
+        </button>
+      `).join('') : '<p class="text-gray-500 text-center py-4">Fila vazia.</p>';
+    }
+    function openExpandedPlayer() { document.getElementById('expandedPlayerModal').classList.remove('hidden'); updatePlayerMeta(); }
+    function closeExpandedPlayer() { document.getElementById('expandedPlayerModal').classList.add('hidden'); }
+    function seekFromWaveform(e) {
+      if (!audioEl.duration || !isFinite(audioEl.duration)) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      audioEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audioEl.duration;
+    }
+
+    function drawSpectrumOn(canvasId, barCount) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+      const bw = Math.max(2, Math.floor(w / barCount) - 2);
+      const progress = (audioEl.duration && isFinite(audioEl.duration)) ? (audioEl.currentTime / audioEl.duration) : 0;
+      for (let i = 0; i < barCount; i++) {
+        let amp = 0.2 + 0.55 * Math.abs(Math.sin(i * 0.52 + (isPlaying ? Date.now() * 0.0045 : 0)));
+        if (analyser && freqData && isPlaying) {
+          amp = Math.max(0.14, freqData[Math.floor((i / barCount) * freqData.length)] / 255);
+        }
+        const bh = Math.max(4, Math.floor(amp * (h - 4)));
+        ctx.fillStyle = (i / barCount) <= progress ? '#00FF41' : 'rgba(0, 255, 65, 0.28)';
+        ctx.fillRect(i * (bw + 2), h - bh, bw, bh);
+      }
+    }
+
+    function animLoop() {
+      if (analyser && freqData && isPlaying) analyser.getByteFrequencyData(freqData);
+      drawSpectrumOn('waveformCanvas', 48);
+      if (!document.getElementById('expandedPlayerModal').classList.contains('hidden')) {
+        drawSpectrumOn('fullscreenWaveCanvas', 56);
+      }
+      requestAnimationFrame(animLoop);
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      document.getElementById('playerTime').textContent = formatTime(audioEl.currentTime) + ' / ' + formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener('ended', playNextTrack);
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement || {}).tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
+      else if (e.code === 'ArrowRight' && audioEl.duration) audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 10);
+      else if (e.code === 'ArrowLeft' && audioEl.duration) audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+      else if (e.key.toLowerCase() === 'm') toggleMute();
+      else if (e.key.toLowerCase() === 'f') openExpandedPlayer();
+    });
+
+    // =========================================================================
+    // VIRTUAL KEYBOARD PT-BR
+    // =========================================================================
+    const VK_LAYOUT = [
+      ['1','2','3','4','5','6','7','8','9','0'],
+      ['q','w','e','r','t','y','u','i','o','p'],
+      ['a','s','d','f','g','h','j','k','l','ç'],
+      ['z','x','c','v','b','n','m','á','é','í'],
+      ['ó','ú','ã','õ','@','.','-','/','⌫']
+    ];
+    function focusWithKeyboard(id) {
+      const el = document.getElementById(id); if (!el) return;
+      vkTargetInput = el; el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      openVirtualKeyboard(el);
+    }
+    function openKeyboardForActive() {
+      const a = document.activeElement;
+      vkTargetInput = (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) ? a : document.getElementById('globalSearchInput');
+      if (vkTargetInput) vkTargetInput.focus();
+      openVirtualKeyboard(vkTargetInput);
+    }
+    function openVirtualKeyboard(t) {
+      document.getElementById('vkTargetLabel').textContent = (t && (t.placeholder || t.id)) || 'Texto';
+      renderVkKeys();
+      document.getElementById('virtualKeyboard').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeVirtualKeyboard() { document.getElementById('virtualKeyboard').classList.add('hidden'); }
+    function vkToggleCaps() { vkUpper = !vkUpper; document.getElementById('vkCapsBtn').classList.toggle('text-neon', vkUpper); renderVkKeys(); }
+    function renderVkKeys() {
+      document.getElementById('vkRows').innerHTML = VK_LAYOUT.map(row => `
+        <div class="grid gap-1" style="grid-template-columns: repeat(${row.length}, minmax(0, 1fr));">
+          ${row.map(k => {
+            const ch = (vkUpper && k.length === 1 && /[a-zçáéíóúãõ]/i.test(k)) ? k.toUpperCase() : k;
+            return `<button type="button" onclick="vkPress('${ch}')" class="vk-key text-sm">${ch}</button>`;
+          }).join('')}
+        </div>
+      `).join('') + `<div class="grid grid-cols-12 gap-1"><button type="button" onclick="vkPress(' ')" class="vk-key col-span-9 text-xs uppercase tracking-widest">Espaço</button><button type="button" onclick="vkPress('CLEAR')" class="vk-key col-span-3 text-xs uppercase text-red-400">Limpar</button></div>`;
+    }
+    function vkPress(k) {
+      if (!vkTargetInput) return;
+      if (k === '⌫') vkTargetInput.value = vkTargetInput.value.slice(0, -1);
+      else if (k === 'CLEAR') vkTargetInput.value = '';
+      else vkTargetInput.value += k;
+      vkTargetInput.dispatchEvent(new Event('input', { bubbles: true }));
+      vkTargetInput.focus();
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-brand-logo]').forEach(el => el.src = LOGO_SRC);
+      renderCurrentPage();
+      updatePlayerMeta();
+      animLoop();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
