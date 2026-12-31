@@ -1,0 +1,12 @@
+{
+  "name": "PURGATÓRIO UNDER",
+  "short_name": "PURGATÓRIO",
+  "description": "Coletivo mineiro de Hard Techno, Industrial Techno e Hardgroove",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050606",
+  "theme_color": "#00FF41",
+  "icons": [
+    { "src": "/assets/logo-purgatorio-under.webp", "sizes": "220x243", "type": "image/webp" }
+  ]
+}

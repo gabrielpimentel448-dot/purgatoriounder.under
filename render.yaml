@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: purgatorio-under
+    runtime: docker
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_EMAIL
+        value: purgatoriounder@gmail.com
+      - key: JWT_SECRET
+        generateValue: true
